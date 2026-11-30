@@ -1,10 +1,7 @@
 import json
-import subprocess
 import unittest
 
-from gh_support import SOURCE, gh, gh_api
-
-EXPECTED_HEAD = "a1af37cbbaacc3f03def673fe9071c51f6bbf282"
+from gh_support import SOURCE, PRE_TRANSFER_DEVELOP_SHA, gh, gh_api
 
 
 class TransferReadinessGate(unittest.TestCase):
@@ -23,23 +20,16 @@ class TransferReadinessGate(unittest.TestCase):
             self.assertEqual(state.lower(), "closed", msg=f"issue #{number} is still {state}")
 
     def test_transfer_targets_are_in_the_expected_state(self):
-        # The engine placeholder must stay deleted until the extraction phase.
-        # The plugin placeholder path is now legitimately occupied by the
-        # transferred monorepo, so assert it is non-empty rather than absent.
-        engine = subprocess.run(
-            ["gh", "repo", "view", "omawarden/omawarden", "--json", "name"],
-            capture_output=True,
-            text=True,
-        )
-        self.assertNotEqual(engine.returncode, 0, msg="omawarden/omawarden placeholder still exists")
-        plugin_is_empty = json.loads(
-            gh("repo", "view", "omawarden/omarchy-bitwarden-plugin", "--json", "isEmpty")
-        )["isEmpty"]
-        self.assertFalse(plugin_is_empty, msg="transferred plugin repo is unexpectedly empty")
+        # Both placeholder paths are now legitimately occupied by the
+        # transferred plugin and the bootstrapped engine; assert both are
+        # non-empty rather than absent.
+        for repo in ("omawarden/omawarden", "omawarden/omarchy-bitwarden-plugin"):
+            is_empty = json.loads(gh("repo", "view", repo, "--json", "isEmpty"))["isEmpty"]
+            self.assertFalse(is_empty, msg=f"{repo} is unexpectedly empty")
 
     def test_source_repository_content_is_still_untouched(self):
         head = gh_api(f"repos/{SOURCE}/commits/develop", "--jq", ".sha")
-        self.assertEqual(head, EXPECTED_HEAD)
+        self.assertEqual(head, PRE_TRANSFER_DEVELOP_SHA)
         tags = json.loads(gh_api(f"repos/{SOURCE}/tags?per_page=100"))
         names = {tag["name"] for tag in tags}
         self.assertIn("omawarden-0.12.2", names)

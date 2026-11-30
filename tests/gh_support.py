@@ -3,6 +3,8 @@ import subprocess
 
 SOURCE = "icyleaf/omarchy-bitwarden"
 DEST = "omawarden/omarchy-bitwarden-plugin"
+ENGINE = "omawarden/omawarden"
+PRE_TRANSFER_DEVELOP_SHA = "a1af37cbbaacc3f03def673fe9071c51f6bbf282"
 
 
 def gh(*args):
