@@ -113,10 +113,16 @@ class EngineSelfSufficientGate(unittest.TestCase):
             self.assertIn(secret, names, msg=f"missing Actions secret: {secret}")
 
     def test_no_old_engine_tag_or_release(self):
-        tags = [t["name"] for t in all_pages(f"repos/{ENGINE}/tags?per_page=100")]
-        self.assertNotIn("omawarden-0.12.2", tags)
+        tags = {t["name"] for t in all_pages(f"repos/{ENGINE}/tags?per_page=100")}
+        self.assertIn("omawarden-0.12.2", tags)
         releases = [r["tag_name"] for r in all_pages(f"repos/{ENGINE}/releases?per_page=100")]
-        self.assertNotIn("omawarden-0.12.2", releases)
+        self.assertNotIn("omawarden-0.12.2", releases, msg="backfilled tag must not create a release")
+
+    def test_historical_tags_are_backfilled_with_original_metadata(self):
+        ref = json.loads(gh_api(f"repos/{ENGINE}/git/ref/tags/omawarden-0.12.2"))
+        self.assertEqual(ref["object"]["type"], "tag", msg="annotated tag was flattened")
+        light = json.loads(gh_api(f"repos/{ENGINE}/git/ref/tags/omawarden-0.1.0"))
+        self.assertEqual(light["object"]["type"], "commit", msg="lightweight tag type changed")
 
 
 if __name__ == "__main__":

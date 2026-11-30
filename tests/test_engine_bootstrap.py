@@ -31,11 +31,14 @@ class EngineBootstrapGate(unittest.TestCase):
                 )
 
     def test_no_old_tags_and_workflows_landed_in_an_isolated_commit(self):
-        # Bootstrap added no old release tags, and #6 added workflows in a
-        # dedicated commit so no path-filtered publish workflow could fire on
-        # the bootstrap itself.
-        tags = all_pages(f"repos/{ENGINE}/tags?per_page=100")
-        self.assertEqual(tags, [], msg=f"tags present: {[t['name'] for t in tags]}")
+        # Historical engine tags were backfilled after bootstrap with rewritten
+        # targets; plugin tags stay in the plugin repository. Workflows were
+        # added in a dedicated commit so no path-filtered publish workflow
+        # could fire on the bootstrap itself.
+        tags = {t["name"] for t in all_pages(f"repos/{ENGINE}/tags?per_page=100")}
+        self.assertEqual(len(tags), 24, msg=f"unexpected tag set: {sorted(tags)}")
+        self.assertTrue(all(t.startswith("omawarden-") for t in tags), msg=f"foreign tags: {tags}")
+        self.assertFalse(any(t.startswith("omarchy-bitwarden-") for t in tags), msg="plugin tags leaked into engine repo")
         add_sha = gh_api(
             f"repos/{ENGINE}/commits?sha=develop&path=.github/workflows/ci.yml&per_page=100",
             "--jq", ".[-1].sha",
