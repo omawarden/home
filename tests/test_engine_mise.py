@@ -1,24 +1,18 @@
-import base64
 import unittest
 
-from gh_support import ENGINE, gh_api
-
-
-def file_at(path):
-    encoded = gh_api(f"repos/{ENGINE}/contents/{path}?ref=develop", "--jq", ".content")
-    return base64.b64decode(encoded).decode("utf-8")
+from gh_support import ENGINE, file_at
 
 
 class EngineMiseConfigGate(unittest.TestCase):
     def test_mise_config_builds_workspace_from_root(self):
-        mise = file_at(".mise.toml")
+        mise = file_at(ENGINE, ".mise.toml")
         self.assertIn("rust = \"1.99.1\"", mise)
         self.assertIn("cargo build", mise)
         self.assertIn("cargo run --", mise)
         self.assertNotIn("cd omawarden", mise, msg="mise tasks still cd into the old subdirectory")
 
     def test_mise_config_has_no_plugin_tasks(self):
-        mise = file_at(".mise.toml")
+        mise = file_at(ENGINE, ".mise.toml")
         for plugin_marker in (
             "dev-update-omarchy-plugin",
             "dev-restart-omarchy",
@@ -33,8 +27,8 @@ class EngineMiseConfigGate(unittest.TestCase):
         self.assertIn("bump-dev", mise)
 
     def test_packaging_scripts_point_at_engine_repository(self):
-        dev = file_at("scripts/package-dev.sh")
-        git = file_at("scripts/package-git.sh")
+        dev = file_at(ENGINE, "scripts/package-dev.sh")
+        git = file_at(ENGINE, "scripts/package-git.sh")
         for script in (dev, git):
             self.assertIn("github.com/omawarden/omawarden", script)
             self.assertNotIn("github.com/icyleaf/omarchy-bitwarden", script)
@@ -50,10 +44,10 @@ class EngineMiseConfigGate(unittest.TestCase):
             "packaging/org.omarchy.plugin.icyleaf.omarchy-bitwarden.policy",
             "cliff.toml",
         ):
-            self.assertTrue(file_at(path).strip(), msg=f"missing packaging asset: {path}")
+            self.assertTrue(file_at(ENGINE,path).strip(), msg=f"missing packaging asset: {path}")
         self.assertIn(
             "github.com/omawarden/omawarden/commit/",
-            file_at("cliff.toml"),
+            file_at(ENGINE, "cliff.toml"),
             msg="changelog commit links still point at the old repository",
         )
 

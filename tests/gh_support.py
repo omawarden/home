@@ -1,3 +1,4 @@
+import base64
 import json
 import subprocess
 
@@ -5,6 +6,12 @@ SOURCE = "icyleaf/omarchy-bitwarden"
 DEST = "omawarden/omarchy-bitwarden-plugin"
 ENGINE = "omawarden/omawarden"
 PRE_TRANSFER_DEVELOP_SHA = "a1af37cbbaacc3f03def673fe9071c51f6bbf282"
+PUBLISH_WORKFLOW_NAMES = (
+    "Release Omawarden CLI (Dev)",
+    "Release Omawarden CLI (AUR Git)",
+    "Release Omawarden CLI",
+    "Auto Tag on Release",
+)
 
 
 def gh(*args):
@@ -21,3 +28,19 @@ def all_pages(path):
     if pages and isinstance(pages[0], list):
         return [item for page in pages for item in page]
     return pages
+
+
+def file_at(repo, path, ref="develop"):
+    """Decode a UTF-8 file from a repository ref via the GitHub contents API."""
+    encoded = gh_api(f"repos/{repo}/contents/{path}?ref={ref}", "--jq", ".content")
+    return base64.b64decode(encoded).decode("utf-8")
+
+
+def workflow_runs(repo):
+    """Return the workflow runs for a repository."""
+    return json.loads(gh_api(f"repos/{repo}/actions/runs?per_page=100")).get("workflow_runs", [])
+
+
+def published_runs(repo):
+    """Return only the publishing workflow runs, which bootstrap must avoid."""
+    return [r["name"] for r in workflow_runs(repo) if r["name"] in PUBLISH_WORKFLOW_NAMES]

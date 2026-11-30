@@ -7,6 +7,7 @@ from gh_support import (
     PRE_TRANSFER_DEVELOP_SHA,
     all_pages,
     gh_api,
+    published_runs,
 )
 
 
@@ -29,17 +30,20 @@ class EngineBootstrapGate(unittest.TestCase):
                     msg=f"{branch}: Overlay asset present in engine repo: {forbidden}",
                 )
 
-    def test_no_workflows_and_no_tags(self):
-        # Bootstrap invariant: no publish automation or old release tags were
-        # carried into the fresh engine repository. Later phases add workflows
-        # deliberately in a workflow-only commit.
-        for branch in ("main", "develop"):
-            tree = json.loads(gh_api(f"repos/{ENGINE}/git/trees/{branch}?recursive=1"))
-            paths = {entry["path"] for entry in tree["tree"] if entry["type"] == "blob"}
-            workflows = [p for p in paths if p.startswith(".github/workflows/")]
-            self.assertEqual(workflows, [], msg=f"{branch}: workflows present: {workflows}")
+    def test_no_old_tags_and_workflows_landed_in_an_isolated_commit(self):
+        # Bootstrap added no old release tags, and #6 added workflows in a
+        # dedicated commit so no path-filtered publish workflow could fire on
+        # the bootstrap itself.
         tags = all_pages(f"repos/{ENGINE}/tags?per_page=100")
         self.assertEqual(tags, [], msg=f"tags present: {[t['name'] for t in tags]}")
+        add_sha = gh_api(
+            f"repos/{ENGINE}/commits?sha=develop&path=.github/workflows/ci.yml&per_page=100",
+            "--jq", ".[-1].sha",
+        )
+        files = json.loads(gh_api(f"repos/{ENGINE}/commits/{add_sha}", "--jq", "[.files[].filename]"))
+        self.assertTrue(files, msg="workflow add commit not found")
+        outside = [f for f in files if not f.startswith(".github/workflows/")]
+        self.assertEqual(outside, [], msg=f"workflow commit touched non-workflow files: {outside}")
 
     def test_history_is_carried_with_rewritten_hashes(self):
         # The extraction keeps every commit that touched the engine subtree.
@@ -59,8 +63,10 @@ class EngineBootstrapGate(unittest.TestCase):
         )
 
     def test_no_publish_runs_or_releases(self):
-        runs = json.loads(gh_api(f"repos/{ENGINE}/actions/runs?per_page=100"))
-        self.assertEqual(runs.get("total_count", 0), 0, msg="unexpected Actions runs on engine repo")
+        # Ordinary CI and release-PR runs are expected after workflows land;
+        # bootstrap must not fire any publishing workflow.
+        fired = published_runs(ENGINE)
+        self.assertEqual(fired, [], msg=f"publish workflows fired during bootstrap: {fired}")
         releases = all_pages(f"repos/{ENGINE}/releases?per_page=100")
         self.assertEqual(releases, [], msg="unexpected releases on engine repo")
 
