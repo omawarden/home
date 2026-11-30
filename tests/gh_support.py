@@ -10,8 +10,9 @@ PUBLISH_WORKFLOW_NAMES = (
     "Release Omawarden CLI (Dev)",
     "Release Omawarden CLI (AUR Git)",
     "Release Omawarden CLI",
-    "Auto Tag on Release",
 )
+# Auto Tag on Release legitimately runs on every stable-branch push after the
+# workflows land; the guard prevents a tag, and the tag-count gates verify that.
 
 
 def gh(*args):
