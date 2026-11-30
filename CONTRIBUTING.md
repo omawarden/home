@@ -22,4 +22,4 @@ python3 -m unittest discover -s tests -v
 
 ## Contributing to a project
 
-Branch off that project's `develop` branch and follow its own `CONTRIBUTING.md` and release workflow. The shared branch and release conventions are in `docs/agents/git.md`; project repositories keep a local copy with their own paths.
+Branch off that project's `develop` branch and follow its own contribution guidance and release workflow. The canonical branch and release conventions live in this repository at `docs/agents/git.md`; project repositories link here instead of keeping copies.

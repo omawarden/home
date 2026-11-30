@@ -1,4 +1,4 @@
-> Canonical template for project repositories. Each project keeps a short local copy with its own paths and release details; this repository owns the shared conventions.
+> Canonical branch and release conventions for all project repositories, which link here instead of keeping copies.
 
 # Git & Pull Request Workflow
 

@@ -13,3 +13,19 @@ Five canonical roles (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-fo
 ### Domain docs
 
 Single-context: one canonical `GLOSSARY.md` and `docs/adr/` at this repository root; project repositories link here rather than copying. See `docs/agents/domain.md`.
+
+### Git & PR Workflow
+
+Canonical branch and release conventions shared by project repositories; see `docs/agents/git.md`.
+
+### Security & Guardrails
+
+Mandatory security principles and implementation invariants; see `docs/agents/security.md`.
+
+### CLI & UI Contracts
+
+Unified JSON envelope specifications for CLI commands, daemon IPC and frontend invocation; see `docs/agents/contracts.md`.
+
+### Frontend UI Specifications
+
+QML design standards and process lifecycle rules; see `docs/agents/ui.md`.

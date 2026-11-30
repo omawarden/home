@@ -18,7 +18,7 @@ Single-context: one canonical [`GLOSSARY.md`](../../GLOSSARY.md) and [`docs/adr/
 
 ### Git & PR Workflow
 
-The canonical branch and release conventions shared by project repositories. Each project keeps a short local copy with its own paths. See [git.md](git.md).
+The canonical branch and release conventions shared by project repositories, which link here instead of keeping copies. See [git.md](git.md).
 
 ### Security & Guardrails
 

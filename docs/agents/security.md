@@ -1,6 +1,6 @@
 # Security Handbook & Agent Constraints
 
-This document defines the **mandatory security invariants, anti-patterns, and verification rules** for all agents and developers contributing to `omarchy-bitwarden` and the `omawarden` core engine.
+This document defines the **mandatory security invariants, anti-patterns, and verification rules** for all agents and developers contributing to the **Overlay** in `omawarden/omarchy-bitwarden-plugin` and the **Omawarden Engine** in `omawarden/omawarden`.
 
 These rules were distilled from real-world vulnerabilities and architectural pitfalls identified across authentication, token persistence, IPC, file permissions, downloader verification, and desktop lifecycle integration.
 

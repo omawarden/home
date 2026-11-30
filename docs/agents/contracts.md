@@ -1,6 +1,6 @@
 # CLI & Frontend Contracts
 
-Specifications and invariant rules governing the boundary between the `omawarden` backend (CLI & Daemon) and the Quickshell / QML frontend.
+Specifications and invariant rules governing the boundary between the **Omawarden Engine** (resident daemon and CLI) in `omawarden/omawarden` and the **Overlay** (Quickshell / QML frontend) in `omawarden/omarchy-bitwarden-plugin`.
 
 ## 1. CLI Output & Error Contract
 

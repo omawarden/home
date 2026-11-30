@@ -1,6 +1,6 @@
-# Omarchy Bitwarden
+# Omawarden Glossary
 
-A native, zero-knowledge Bitwarden and Vaultwarden desktop overlay and daemon for the Omarchy Linux desktop.
+Domain vocabulary shared across the **Omawarden** ecosystem: the zero-knowledge **Omawarden Engine** and **Omawarden CLI** in `omawarden/omawarden`, the **Overlay** for Omarchy Shell in `omawarden/omarchy-bitwarden-plugin`, and the standalone **Omawarden App** in `omawarden/omawarden-app`.
 
 ## Language
 

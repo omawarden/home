@@ -1,6 +1,6 @@
 # Frontend (QML) UI Design & Architecture Specifications
 
-This document defines the mandatory design specifications, container behaviors, visual conventions, and process lifecycle standards for developing and extending the Quickshell / QML frontend in `omarchy-bitwarden`.
+This document defines the mandatory design specifications, container behaviors, visual conventions, and process lifecycle standards for developing and extending the **Overlay** — the Quickshell / QML frontend in `omawarden/omarchy-bitwarden-plugin`.
 
 ---
 
