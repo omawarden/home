@@ -1,0 +1,95 @@
+import json
+import subprocess
+import unittest
+from pathlib import Path
+
+from gh_support import DEST, SOURCE, all_pages, gh, gh_api
+
+BASELINE = json.loads(
+    (Path(__file__).parent / "fixtures" / "transfer-baseline.json").read_text(
+        encoding="utf-8"
+    )
+)
+
+
+class TransferTopologyGate(unittest.TestCase):
+    def test_destination_is_canonical_and_old_url_redirects(self):
+        canonical = gh_api(f"repos/{DEST}", "--jq", ".full_name")
+        self.assertEqual(canonical, DEST)
+        # Native transfer keeps the old path as a permanent redirect, and the
+        # repository identity is preserved rather than recreated.
+        redirected = gh_api(f"repos/{SOURCE}", "--jq", ".full_name")
+        self.assertEqual(redirected, DEST, msg="old URL does not redirect to destination")
+        new_id = gh_api(f"repos/{DEST}", "--jq", ".id")
+        old_id = gh_api(f"repos/{SOURCE}", "--jq", ".id")
+        self.assertEqual(old_id, new_id, msg="old and new paths resolve to different repositories")
+
+    def test_git_fetch_works_through_both_urls(self):
+        ref = "refs/heads/develop"
+        expected = BASELINE["develop_sha"]
+        for url in (
+            f"https://github.com/{SOURCE}.git",
+            f"https://github.com/{DEST}.git",
+        ):
+            output = subprocess.check_output(["git", "ls-remote", url, ref], text=True).strip()
+            self.assertTrue(
+                output.startswith(expected),
+                msg=f"{url} does not resolve {ref} to {expected}: {output}",
+            )
+
+    def test_refs_and_content_are_unchanged(self):
+        develop = gh_api(f"repos/{DEST}/commits/develop", "--jq", ".sha")
+        self.assertEqual(develop, BASELINE["develop_sha"])
+        branches = sorted(b["name"] for b in all_pages(f"repos/{DEST}/branches?per_page=100"))
+        self.assertEqual(branches, BASELINE["branch_names"])
+        tags = sorted(t["name"] for t in all_pages(f"repos/{DEST}/tags?per_page=100"))
+        self.assertEqual(tags, BASELINE["tag_names"])
+
+    def test_issues_pulls_releases_and_assets_are_unchanged(self):
+        issues = {i["number"] for i in all_pages(f"repos/{DEST}/issues?state=all&per_page=100")}
+        self.assertTrue(
+            set(BASELINE["issue_numbers"]) <= issues,
+            msg=f"baseline issues missing after transfer: {set(BASELINE['issue_numbers']) - issues}",
+        )
+        pulls = {p["number"] for p in all_pages(f"repos/{DEST}/pulls?state=all&per_page=100")}
+        self.assertTrue(
+            set(BASELINE["pull_numbers"]) <= pulls,
+            msg=f"baseline pull requests missing after transfer: {set(BASELINE['pull_numbers']) - pulls}",
+        )
+        # Dependabot re-scanned immediately after the transfer and opened five
+        # new engine-dependency PRs. They were closed and their branches
+        # removed to restore the freeze, but GitHub does not permit deleting
+        # issues/PRs, so they remain as closed historical artifacts.
+        extras = issues - set(BASELINE["issue_numbers"])
+        self.assertEqual(len(extras), 5, msg=f"unexpected number of new issues: {sorted(extras)}")
+        for number in extras:
+            state = gh_api(f"repos/{DEST}/issues/{number}", "--jq", ".state")
+            self.assertEqual(state, "closed", msg=f"post-transfer PR #{number} is not closed")
+        open_pulls = json.loads(gh_api(f"repos/{DEST}/pulls?state=open&per_page=100"))
+        self.assertEqual(open_pulls, [], msg="transfer target has open pull requests")
+        releases = all_pages(f"repos/{DEST}/releases?per_page=100")
+        self.assertEqual(
+            sorted(r["tag_name"] for r in releases), BASELINE["release_tags"]
+        )
+        assets = sorted(
+            f'{r["tag_name"]}:{a["name"]}' for r in releases for a in r.get("assets", [])
+        )
+        self.assertEqual(assets, BASELINE["release_assets"])
+
+    def test_monorepo_content_is_still_present_unmodified(self):
+        # The transferred repo must still be the complete monorepo: the engine
+        # workspace, the Overlay sources and the plugin manifest all coexist.
+        tree = json.loads(
+            gh_api(f"repos/{DEST}/git/trees/{BASELINE['develop_sha']}?recursive=1")
+        )["tree"]
+        paths = {entry["path"] for entry in tree if entry["type"] == "blob"}
+        for marker in (
+            "omawarden/Cargo.toml",
+            "OmarchyBitwarden.qml",
+            "manifest.json",
+        ):
+            self.assertIn(marker, paths, msg=f"monorepo marker missing: {marker}")
+
+
+if __name__ == "__main__":
+    unittest.main()

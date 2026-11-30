@@ -2,19 +2,14 @@ import json
 import subprocess
 import unittest
 
-SOURCE = "icyleaf/omarchy-bitwarden"
+from gh_support import SOURCE, gh, gh_api
+
 EXPECTED_HEAD = "a1af37cbbaacc3f03def673fe9071c51f6bbf282"
-
-
-def gh(*args):
-    return subprocess.check_output(["gh", *args], text=True).strip()
 
 
 class TransferReadinessGate(unittest.TestCase):
     def test_no_open_engine_dependency_pull_requests(self):
-        pulls = json.loads(
-            gh("api", f"repos/{SOURCE}/pulls?state=open&per_page=100")
-        )
+        pulls = json.loads(gh_api(f"repos/{SOURCE}/pulls?state=open&per_page=100"))
         stale = [
             pull["number"]
             for pull in pulls
@@ -24,22 +19,28 @@ class TransferReadinessGate(unittest.TestCase):
 
     def test_resolved_requests_are_closed(self):
         for number in (306, 393):
-            state = gh("api", f"repos/{SOURCE}/issues/{number}", "--jq", ".state")
+            state = gh_api(f"repos/{SOURCE}/issues/{number}", "--jq", ".state")
             self.assertEqual(state.lower(), "closed", msg=f"issue #{number} is still {state}")
 
-    def test_empty_org_placeholders_are_deleted(self):
-        for repo in ("omawarden/omawarden", "omawarden/omarchy-bitwarden-plugin"):
-            result = subprocess.run(
-                ["gh", "repo", "view", repo, "--json", "name"],
-                capture_output=True,
-                text=True,
-            )
-            self.assertNotEqual(result.returncode, 0, msg=f"{repo} still exists")
+    def test_transfer_targets_are_in_the_expected_state(self):
+        # The engine placeholder must stay deleted until the extraction phase.
+        # The plugin placeholder path is now legitimately occupied by the
+        # transferred monorepo, so assert it is non-empty rather than absent.
+        engine = subprocess.run(
+            ["gh", "repo", "view", "omawarden/omawarden", "--json", "name"],
+            capture_output=True,
+            text=True,
+        )
+        self.assertNotEqual(engine.returncode, 0, msg="omawarden/omawarden placeholder still exists")
+        plugin_is_empty = json.loads(
+            gh("repo", "view", "omawarden/omarchy-bitwarden-plugin", "--json", "isEmpty")
+        )["isEmpty"]
+        self.assertFalse(plugin_is_empty, msg="transferred plugin repo is unexpectedly empty")
 
     def test_source_repository_content_is_still_untouched(self):
-        head = gh("api", f"repos/{SOURCE}/commits/develop", "--jq", ".sha")
+        head = gh_api(f"repos/{SOURCE}/commits/develop", "--jq", ".sha")
         self.assertEqual(head, EXPECTED_HEAD)
-        tags = json.loads(gh("api", f"repos/{SOURCE}/tags?per_page=100"))
+        tags = json.loads(gh_api(f"repos/{SOURCE}/tags?per_page=100"))
         names = {tag["name"] for tag in tags}
         self.assertIn("omawarden-0.12.2", names)
         self.assertIn("omarchy-bitwarden-0.15.0", names)
