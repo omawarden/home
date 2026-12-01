@@ -14,11 +14,13 @@ This repository holds the conventions shared by the ecosystem. Code changes belo
 - Propose architecture decisions as a new numbered ADR. Never renumber or rewrite an existing ADR; use the ADR index to note when a newer decision supersedes stale details.
 - Use the vocabulary in `GLOSSARY.md` when writing specs, issue titles and ADRs. If a concept is missing, add it through the domain-modeling workflow rather than inventing a synonym.
 - Changes to `docs/agents/` affect every project repository because those repositories link here. Keep changes small and explicit.
-- Run the docs-hub gate before opening a pull request:
+- Run the gates before opening a pull request:
 
 ```bash
 python3 -m unittest discover -s tests -v
 ```
+
+`.github/workflows/gates.yml` runs the same command on push to `main`, on pull requests and on demand, so a contract regression shows up without waiting for a reviewer. The gates read the public repositories through the GitHub API; the AUR secrets gate skips itself until `omawarden/omawarden` has an `AUR_KEY`.
 
 ## Contributing to a project
 
