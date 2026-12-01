@@ -17,6 +17,8 @@ from gh_support import DEST, ENGINE, all_pages, file_at, gh_api
 APP = "omawarden/omawarden-app"
 HOME = "omawarden/home"
 PLUGIN_TAG = "omarchy-bitwarden-0.15.0"
+# Legacy pre-split release; the asset and redirect gates pin it. The update
+# check follows the engine's actual latest release instead of this constant.
 ENGINE_TAG = "omawarden-0.12.2"
 
 
@@ -119,7 +121,11 @@ class AcceptanceGate(unittest.TestCase):
         self.assertTrue(output, msg="update check produced no output")
         payload = json.loads(output)
         self.assertTrue(payload["ok"])
-        self.assertEqual(payload["tag"], ENGINE_TAG)
+        # The check must follow whatever the engine repository publishes now,
+        # not the release that happened to be newest during the migration.
+        latest = gh_api(f"repos/{ENGINE}/releases/latest", "--jq", ".tag_name")
+        self.assertEqual(payload["tag"], latest, msg="update check ignores the engine's latest release")
+        self.assertTrue(payload["tag"].startswith("omawarden-"))
         self.assertIn(f"https://github.com/{ENGINE}/releases/tag/", payload["url"])
 
     def test_the_app_pins_the_engine_repository(self):
