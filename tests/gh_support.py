@@ -11,6 +11,10 @@ PUBLISH_WORKFLOW_NAMES = (
     "Release Omawarden CLI (AUR Git)",
     "Release Omawarden CLI",
 )
+# End of the migration window. Gates that assert "no publish fired" or "the
+# migrated set is intact" are scoped to this instant, so the first legitimate
+# engine or plugin release afterwards does not read as a migration failure.
+MIGRATION_CUTOFF = "2026-12-02T00:00:00Z"
 # Auto Tag on Release legitimately runs on every stable-branch push after the
 # workflows land; the guard prevents a tag, and the tag-count gates verify that.
 
@@ -42,6 +46,16 @@ def workflow_runs(repo):
     return json.loads(gh_api(f"repos/{repo}/actions/runs?per_page=100")).get("workflow_runs", [])
 
 
-def published_runs(repo):
-    """Return only the publishing workflow runs, which bootstrap must avoid."""
-    return [r["name"] for r in workflow_runs(repo) if r["name"] in PUBLISH_WORKFLOW_NAMES]
+def published_runs(repo, before=None):
+    """Return only the publishing workflow runs, which bootstrap must avoid.
+
+    `before` restricts the result to runs created before an ISO timestamp, so a
+    gate can assert "no publish fired during the migration" without failing on
+    the first legitimate release afterwards.
+    """
+    return [
+        r["name"]
+        for r in workflow_runs(repo)
+        if r["name"] in PUBLISH_WORKFLOW_NAMES
+        and (before is None or r["created_at"] < before)
+    ]

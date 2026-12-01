@@ -1,7 +1,15 @@
 import json
 import unittest
 
-from gh_support import DEST, ENGINE, all_pages, file_at, gh_api, published_runs
+from gh_support import (
+    DEST,
+    ENGINE,
+    MIGRATION_CUTOFF,
+    all_pages,
+    file_at,
+    gh_api,
+    published_runs,
+)
 
 WORKFLOWS = {
     "ci.yml",
@@ -124,7 +132,10 @@ class EngineSelfSufficientGate(unittest.TestCase):
         source = {r["tag_name"]: r for r in all_pages(f"repos/{DEST}/releases?per_page=100")}
         migrated = {r["tag_name"]: r for r in all_pages(f"repos/{ENGINE}/releases?per_page=100")}
         expected = {t for t in source if t.startswith("omawarden-")}
-        self.assertEqual(set(migrated), expected, msg="engine release set does not match source")
+        self.assertTrue(
+            expected <= set(migrated),
+            msg=f"migrated releases missing: {sorted(expected - set(migrated))}",
+        )
         for tag in sorted(expected):
             with self.subTest(tag=tag):
                 self.assertEqual(
@@ -138,9 +149,14 @@ class EngineSelfSufficientGate(unittest.TestCase):
                 self.assertEqual(
                     migrated[tag]["name"], source[tag]["name"], msg=f"{tag}: title changed"
                 )
-        latest = json.loads(gh_api(f"repos/{ENGINE}/releases/latest"))
-        self.assertEqual(latest["tag_name"], "omawarden-0.12.2")
-        self.assertEqual(published_runs(ENGINE), [], msg="publish workflows fired during backfill")
+        # 0.12.2 was the newest release when the backfill finished; later
+        # engine releases supersede it without invalidating the migration.
+        self.assertIn("omawarden-0.12.2", migrated)
+        self.assertEqual(
+            published_runs(ENGINE, before=MIGRATION_CUTOFF),
+            [],
+            msg="publish workflows fired during backfill",
+        )
 
     def test_formal_releases_keep_their_binary_assets(self):
         source = {r["tag_name"]: r for r in all_pages(f"repos/{DEST}/releases?per_page=100")}

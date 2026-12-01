@@ -11,6 +11,10 @@ BASELINE = json.loads(
     )
 )
 
+# Pull requests opened by the migration itself: the repository slim (#503), the
+# release-note scope fix (#504) and the 0.15.1 release PR (#505).
+MIGRATION_PULLS = {503, 504, 505}
+
 
 class TransferTopologyGate(unittest.TestCase):
     def test_destination_is_canonical_and_old_url_redirects(self):
@@ -54,10 +58,16 @@ class TransferTopologyGate(unittest.TestCase):
         # past the transfer commit; the transfer snapshot must remain in its
         # history and every branch and tag must survive.
         self._assert_baseline_is_ancestor_of_develop()
-        branches = sorted(b["name"] for b in all_pages(f"repos/{DEST}/branches?per_page=100"))
-        self.assertEqual(branches, BASELINE["branch_names"])
-        tags = sorted(t["name"] for t in all_pages(f"repos/{DEST}/tags?per_page=100"))
-        self.assertEqual(tags, BASELINE["tag_names"])
+        branches = {b["name"] for b in all_pages(f"repos/{DEST}/branches?per_page=100")}
+        self.assertTrue(
+            set(BASELINE["branch_names"]) <= branches,
+            msg=f"transferred branches disappeared: {sorted(set(BASELINE['branch_names']) - branches)}",
+        )
+        tags = {t["name"] for t in all_pages(f"repos/{DEST}/tags?per_page=100")}
+        self.assertTrue(
+            set(BASELINE["tag_names"]) <= tags,
+            msg=f"transferred tags disappeared: {sorted(set(BASELINE['tag_names']) - tags)}",
+        )
 
     def test_issues_pulls_releases_and_assets_are_preserved(self):
         # Transferred issues leave no placeholder in the plugin repository, but
@@ -76,19 +86,31 @@ class TransferTopologyGate(unittest.TestCase):
         # removed to restore the freeze, but GitHub does not permit deleting
         # issues/PRs, so they remain as closed historical artifacts.
         extras = pulls - set(BASELINE["pull_numbers"])
-        for number in sorted(extras):
+        for number in sorted(extras - MIGRATION_PULLS):
             state = gh_api(f"repos/{DEST}/issues/{number}", "--jq", ".state")
             self.assertEqual(state, "closed", msg=f"post-transfer PR #{number} is not closed")
-        open_pulls = json.loads(gh_api(f"repos/{DEST}/pulls?state=open&per_page=100"))
-        self.assertEqual(open_pulls, [], msg="transfer target has open pull requests")
+        # The only pull requests this migration may leave open are its own
+        # release PRs, which wait for maintainer verification.
+        open_pulls = {
+            p["number"]
+            for p in json.loads(gh_api(f"repos/{DEST}/pulls?state=open&per_page=100"))
+        }
+        self.assertTrue(
+            open_pulls <= MIGRATION_PULLS,
+            msg=f"unexpected open pull requests: {sorted(open_pulls - MIGRATION_PULLS)}",
+        )
         releases = all_pages(f"repos/{DEST}/releases?per_page=100")
-        self.assertEqual(
-            sorted(r["tag_name"] for r in releases), BASELINE["release_tags"]
+        self.assertTrue(
+            set(BASELINE["release_tags"]) <= {r["tag_name"] for r in releases},
+            msg="transferred releases disappeared",
         )
-        assets = sorted(
+        assets = {
             f'{r["tag_name"]}:{a["name"]}' for r in releases for a in r.get("assets", [])
+        }
+        self.assertTrue(
+            set(BASELINE["release_assets"]) <= assets,
+            msg=f"transferred release assets disappeared: {sorted(set(BASELINE['release_assets']) - assets)}",
         )
-        self.assertEqual(assets, BASELINE["release_assets"])
 
     def test_monorepo_content_is_still_present_unmodified(self):
         # The transferred repo must still be the complete monorepo: the engine

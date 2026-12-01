@@ -14,6 +14,7 @@ Documentation and governance hub for the **Omawarden** ecosystem.
 - [GLOSSARY.md](GLOSSARY.md) — the ecosystem's domain vocabulary.
 - [docs/adr/](docs/adr/) — every architecture decision, with stable numbering.
 - [docs/agents/](docs/agents/) — issue-tracker, triage-label, domain, git, security, contract and UI conventions consumed by engineering agents.
+- [docs/migration/](docs/migration/) — the one-time move to the multi-repository layout and its per-phase rollback paths.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — where contribution guidance lives and how to change shared docs.
 
 Project repositories link to these documents instead of copying them, so a correction here applies everywhere.

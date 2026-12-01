@@ -1,13 +1,19 @@
 import json
 import unittest
+from pathlib import Path
 
 from gh_support import (
     DEST,
     ENGINE,
+    MIGRATION_CUTOFF,
     PRE_TRANSFER_DEVELOP_SHA,
     all_pages,
     gh_api,
     published_runs,
+)
+
+BASELINE = json.loads(
+    (Path(__file__).parent / "fixtures" / "transfer-baseline.json").read_text(encoding="utf-8")
 )
 
 
@@ -36,7 +42,11 @@ class EngineBootstrapGate(unittest.TestCase):
         # added in a dedicated commit so no path-filtered publish workflow
         # could fire on the bootstrap itself.
         tags = {t["name"] for t in all_pages(f"repos/{ENGINE}/tags?per_page=100")}
-        self.assertEqual(len(tags), 24, msg=f"unexpected tag set: {sorted(tags)}")
+        # The 24 backfilled tags must all be present; later releases add to the
+        # set, so this is a floor rather than an equality.
+        backfilled = {t for t in BASELINE["tag_names"] if t.startswith("omawarden-")}
+        self.assertEqual(len(backfilled), 24)
+        self.assertTrue(backfilled <= tags, msg=f"backfilled tags missing: {sorted(backfilled - tags)}")
         self.assertTrue(all(t.startswith("omawarden-") for t in tags), msg=f"foreign tags: {tags}")
         self.assertFalse(any(t.startswith("omarchy-bitwarden-") for t in tags), msg="plugin tags leaked into engine repo")
         add_sha = gh_api(
@@ -68,7 +78,7 @@ class EngineBootstrapGate(unittest.TestCase):
     def test_no_publish_runs_or_releases(self):
         # Ordinary CI and release-PR runs are expected after workflows land;
         # bootstrap must not fire any publishing workflow.
-        fired = published_runs(ENGINE)
+        fired = published_runs(ENGINE, before=MIGRATION_CUTOFF)
         self.assertEqual(fired, [], msg=f"publish workflows fired during bootstrap: {fired}")
 
     def test_plugin_repository_stayed_untouched_until_authorization(self):
