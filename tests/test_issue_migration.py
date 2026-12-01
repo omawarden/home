@@ -27,8 +27,15 @@ PLUGIN_ISSUE_TITLES = {
 }
 
 
-def open_issues(repo):
-    return [i for i in all_pages(f"repos/{repo}/issues?state=open&per_page=100") if "pull_request" not in i]
+def issues(repo):
+    # The migration gate proves the moved set survived, not that it stayed
+    # open. Closing a migrated issue after the transfer is normal maintenance,
+    # so search every state.
+    return [
+        i
+        for i in all_pages(f"repos/{repo}/issues?state=all&per_page=100")
+        if "pull_request" not in i
+    ]
 
 
 class IssueMigrationGate(unittest.TestCase):
@@ -42,21 +49,21 @@ class IssueMigrationGate(unittest.TestCase):
     # open set: the repositories are live, so new issues filed after the move
     # must not read as a migration failure.
     def test_engine_scoped_issues_moved_to_the_engine_repository(self):
-        titles = {i["title"] for i in open_issues(ENGINE)}
+        titles = {i["title"] for i in issues(ENGINE)}
         self.assertTrue(
             ENGINE_ISSUE_TITLES <= titles,
             msg=f"missing engine issues: {sorted(ENGINE_ISSUE_TITLES - titles)}",
         )
 
     def test_overlay_scoped_issues_stay_in_the_plugin_repository(self):
-        titles = {i["title"] for i in open_issues(PLUGIN)}
+        titles = {i["title"] for i in issues(PLUGIN)}
         self.assertTrue(
             PLUGIN_ISSUE_TITLES <= titles,
             msg=f"missing plugin issues: {sorted(PLUGIN_ISSUE_TITLES - titles)}",
         )
 
     def test_transferred_issues_keep_labels_and_comments(self):
-        by_title = {i["title"]: i for i in open_issues(ENGINE)}
+        by_title = {i["title"]: i for i in issues(ENGINE)}
         keyring = by_title["fix(keyring): Keychain items that survive a re-signed binary"]
         self.assertIn("bug", {l["name"] for l in keyring["labels"]})
         icons = by_title["Spec: Engine-managed offline icon caching and mTLS delivery"]
