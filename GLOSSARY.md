@@ -54,6 +54,10 @@ _Avoid_: Feature probing, version sniffing, server polling
 The declarative specification in Omawarden mapping upstream Bitwarden and Vaultwarden feature flags (`featureStates`) and API versions to local engine capabilities, feature gates, and deprecation statuses.
 _Avoid_: Feature checklist, server flag list, compat table
 
+**Device Identifier**:
+The stable identity Omawarden presents to a Bitwarden server for the local machine, binding new-device verification challenges to the device that requested them.
+_Avoid_: Machine ID, installation ID, client UUID
+
 ### Vault & Cryptography
 
 **Vault**:
