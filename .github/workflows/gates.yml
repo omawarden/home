@@ -1,0 +1,30 @@
+name: Gates
+
+# The gates in `tests/` are the migration's acceptance evidence and the
+# regression guard for the contracts the split must not break. They read the
+# public repositories through the GitHub API, so they run on every change
+# rather than only when someone remembers to run them locally.
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gates:
+    name: Repository gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run gates
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 -m unittest discover -s tests -v
