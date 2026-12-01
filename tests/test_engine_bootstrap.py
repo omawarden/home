@@ -70,8 +70,6 @@ class EngineBootstrapGate(unittest.TestCase):
         # bootstrap must not fire any publishing workflow.
         fired = published_runs(ENGINE)
         self.assertEqual(fired, [], msg=f"publish workflows fired during bootstrap: {fired}")
-        releases = all_pages(f"repos/{ENGINE}/releases?per_page=100")
-        self.assertEqual(releases, [], msg="unexpected releases on engine repo")
 
     def test_plugin_repository_still_untouched(self):
         plugin_head = gh_api(f"repos/{DEST}/commits/develop", "--jq", ".sha")

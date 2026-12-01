@@ -46,3 +46,15 @@ The repository is transferred with its content untouched, so that the irreversib
 - Commit hashes are rewritten during engine extraction; consumers that pin a revision must be updated once, and historical tags are deliberately not carried into the engine repository.
 - Agent instructions in project repositories are pointers rather than local copies, so reading them requires access to home.
 - Both repositories retain a period of shared history because the transfer precedes the extraction; this is accepted in exchange for a safer cutover.
+
+## Amendment: historical tags and releases are backfilled
+
+After the engine repository was self-sufficient, the maintainer approved carrying the historical engine release information over instead of leaving it only in the plugin repository. The tag-triggered release workflow is paused during the backfill, so no historical version is rebuilt or republished.
+
+- The 24 historical `omawarden-*` tags are recreated in `omawarden/omawarden` against the rewritten history, preserving annotated messages and tagger dates; lightweight tags stay lightweight.
+- The 24 historical `omawarden-*` releases are recreated with their original titles, notes and prerelease flags, and the formal releases keep their published binary assets.
+- `omarchy-bitwarden-*` tags and releases stay in the plugin repository. The engine repository carries no plugin tags.
+- `omawarden-0.12.2` remains the latest historical release, but it is not rebuilt: AUR switches source at the next formal engine release.
+- Release publication dates cannot be set through the API, so migrated releases show their migration date while their notes and asset contents stay unchanged.
+
+This supersedes the "without historical release tags" and "historical tags are deliberately not carried" statements above.

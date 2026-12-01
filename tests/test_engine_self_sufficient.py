@@ -1,7 +1,7 @@
 import json
 import unittest
 
-from gh_support import ENGINE, all_pages, file_at, gh_api
+from gh_support import DEST, ENGINE, all_pages, file_at, gh_api, published_runs
 
 WORKFLOWS = {
     "ci.yml",
@@ -112,17 +112,46 @@ class EngineSelfSufficientGate(unittest.TestCase):
         for secret in ("AUR_USERNAME", "AUR_KEY", "AUR_EMAIL"):
             self.assertIn(secret, names, msg=f"missing Actions secret: {secret}")
 
-    def test_no_old_engine_tag_or_release(self):
+    def test_historical_tags_are_backfilled_with_original_metadata(self):
         tags = {t["name"] for t in all_pages(f"repos/{ENGINE}/tags?per_page=100")}
         self.assertIn("omawarden-0.12.2", tags)
-        releases = [r["tag_name"] for r in all_pages(f"repos/{ENGINE}/releases?per_page=100")]
-        self.assertNotIn("omawarden-0.12.2", releases, msg="backfilled tag must not create a release")
-
-    def test_historical_tags_are_backfilled_with_original_metadata(self):
         ref = json.loads(gh_api(f"repos/{ENGINE}/git/ref/tags/omawarden-0.12.2"))
         self.assertEqual(ref["object"]["type"], "tag", msg="annotated tag was flattened")
         light = json.loads(gh_api(f"repos/{ENGINE}/git/ref/tags/omawarden-0.1.0"))
         self.assertEqual(light["object"]["type"], "commit", msg="lightweight tag type changed")
+
+    def test_historical_releases_carry_original_notes(self):
+        source = {r["tag_name"]: r for r in all_pages(f"repos/{DEST}/releases?per_page=100")}
+        migrated = {r["tag_name"]: r for r in all_pages(f"repos/{ENGINE}/releases?per_page=100")}
+        expected = {t for t in source if t.startswith("omawarden-")}
+        self.assertEqual(set(migrated), expected, msg="engine release set does not match source")
+        for tag in sorted(expected):
+            with self.subTest(tag=tag):
+                self.assertEqual(
+                    migrated[tag]["body"], source[tag]["body"], msg=f"{tag}: notes changed"
+                )
+                self.assertEqual(
+                    migrated[tag]["prerelease"],
+                    source[tag]["prerelease"],
+                    msg=f"{tag}: prerelease flag changed",
+                )
+                self.assertEqual(
+                    migrated[tag]["name"], source[tag]["name"], msg=f"{tag}: title changed"
+                )
+        latest = json.loads(gh_api(f"repos/{ENGINE}/releases/latest"))
+        self.assertEqual(latest["tag_name"], "omawarden-0.12.2")
+        self.assertEqual(published_runs(ENGINE), [], msg="publish workflows fired during backfill")
+
+    def test_formal_releases_keep_their_binary_assets(self):
+        source = {r["tag_name"]: r for r in all_pages(f"repos/{DEST}/releases?per_page=100")}
+        migrated = {r["tag_name"]: r for r in all_pages(f"repos/{ENGINE}/releases?per_page=100")}
+        for tag, rel in sorted(migrated.items()):
+            if rel["prerelease"]:
+                continue
+            with self.subTest(tag=tag):
+                want = {a["name"]: a["size"] for a in source[tag]["assets"]}
+                got = {a["name"]: a["size"] for a in rel["assets"]}
+                self.assertEqual(got, want, msg=f"{tag}: asset set differs from source")
 
 
 if __name__ == "__main__":
