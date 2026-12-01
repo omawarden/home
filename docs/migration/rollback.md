@@ -23,17 +23,17 @@ changes. Re-run `mise run check` afterwards.
 Irreversible: nothing. The app never shipped a release on the new pin until a
 release is cut, so no installed copy depends on either URL.
 
-## Phase 4 — Plugin slim and the 0.15.1 release
+## Phase 4 — Plugin slim and the 0.20.0 release
 
 State: the plugin repository contains only the Overlay, its manifest, QML
 tests, frontend CI and plugin release tooling.
 
-Rollback before 0.15.1 is published: revert the slim merge (`#503`) and the
+Rollback before 0.20.0 is published: revert the slim merge (`#503`) and the
 changelog-scope merge (`#504`) on `develop`. Every removed file is still in the
 repository's history at `a1af37c`, so the revert is a normal `git revert` and
 does not need the engine repository.
 
-Rollback after 0.15.1 is published: **do not delete the release.** Publish a
+Rollback after 0.20.0 is published: **do not delete the release.** Publish a
 follow-up version instead. Deleting a published plugin release breaks the
 update check for every installed Overlay and is not a rollback.
 

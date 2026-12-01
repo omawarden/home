@@ -89,10 +89,10 @@ All implementation and bugfix tasks must follow a strict branch-and-PR workflow 
    - To prepare a release on `develop`, run the task inside the repository you are releasing:
      ```bash
      # Engine: writes the workspace version and refreshes Cargo.lock
-     mise run bump <version>            # e.g., 0.12.3
+     mise run bump <version>            # e.g., 0.20.1
 
      # Overlay: writes manifest.json
-     mise run bump <version>            # e.g., 0.15.1
+     mise run bump <version>            # e.g., 0.20.1
 
      git push origin develop
      ```
@@ -106,7 +106,7 @@ All implementation and bugfix tasks must follow a strict branch-and-PR workflow 
    - Once a release is tagged and `main` is synced back to `develop`, start the next development cycle in the repository that released:
      ```bash
      git checkout develop && git pull
-     mise run bump-dev <next_version>-dev   # e.g., 0.12.4-dev or 0.15.2-dev
+     mise run bump-dev <next_version>-dev   # e.g., 0.20.1-dev
      git push origin develop
      ```
    - `mise run bump-dev` creates a `bump(dev):` commit. The **Auto Release PR** workflow explicitly ignores `-dev` bumps, preventing premature Release PRs.
@@ -122,7 +122,7 @@ All implementation and bugfix tasks must follow a strict branch-and-PR workflow 
      2. Implement the fix and run the repository's tests (`mise run test` in the Overlay, `cargo test` in the engine).
      3. Bump the patch version on the hotfix branch:
         ```bash
-        mise run bump <patch_version>   # e.g., 0.15.2 or 0.12.3
+        mise run bump <patch_version>   # e.g., 0.20.1
         ```
      4. Push and open PR targeting `main`:
         ```bash

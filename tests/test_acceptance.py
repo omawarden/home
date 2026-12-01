@@ -66,7 +66,7 @@ class AcceptanceGate(unittest.TestCase):
 
     def test_the_aur_0122_asset_survives_the_redirect(self):
         # `omawarden-bin` still references the pre-split release until the
-        # engine publishes 0.12.3; that URL must keep serving the artifact.
+        # engine publishes 0.20.0; that URL must keep serving the artifact.
         url = (
             "https://github.com/icyleaf/omarchy-bitwarden/releases/download/"
             f"{ENGINE_TAG}/omawarden-0.12.2-x86_64-unknown-linux-gnu.tar.gz"
