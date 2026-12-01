@@ -19,7 +19,7 @@ The local **Daemon Protocol** `ping` response maintains three distinct layers:
 2. **`schema_version`** (ADR-0032 / ADR-0036): Coarse-grained baseline incremented at most once per release cycle that introduces new or modified Daemon IPC actions or payloads.
    - Additive capabilities landing before the next release tag (e.g. `0.13.0`) remain on `CURRENT_SCHEMA_VERSION = 3`.
    - After a release is tagged, the first PR in the next development cycle that adds or modifies a Daemon IPC contract increments `CURRENT_SCHEMA_VERSION`, and subsequent PRs in that cycle remain on that baseline.
-3. **`capabilities: Vec<String>` (**Daemon Capabilities**, new)**: Authoritative list of fine-grained local Daemon Protocol feature identifiers advertised by the running daemon (seeded with `"cipher_mutation_v3"`, `"folder_crud"`, `"login_totp_uri_match"`, and `"vault_get"`).
+3. **`capabilities: Vec<String>` (**Daemon Capabilities**, new)**: Authoritative list of fine-grained local Daemon Protocol feature identifiers advertised by the running daemon (seeded with `"shared_lock_epoch"`, `"cipher_mutation_v3"`, `"folder_crud"`, `"login_totp_uri_match"`, `"vault_get"`, `"org_write"`, `"attachment_upload"`, `"attachment_delete"` and `"vault_export_import"`).
    - Existing top-level booleans (`ssh_write_receipt`, `account_activation_v1`) remain for backward compatibility.
    - All new local daemon features MUST be advertised via `ping.capabilities`; no new ad-hoc top-level capability booleans may be added to `ping`.
 
