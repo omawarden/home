@@ -57,13 +57,14 @@ All implementation and bugfix tasks must follow a strict branch-and-PR workflow 
      ```
    - **Crucial Rule**: Every new feature, bugfix, or UI change **MUST** be placed on its own dedicated branch off `develop`. Do not combine unrelated tasks or reuse old merged branches.
    - **Wait for Developer Verification**: Agents must **NEVER** proactively open a Pull Request without explicit confirmation or verification from the developer/user. Wait until the developer completes local verification and gives explicit instruction to submit the PR.
-   - Create PR targeting `develop` (linking the issue if applicable):
+   - Create PR targeting `develop` (referencing the issue if applicable):
      ```bash
-     gh pr create --base develop --title "<type>(<scope>): <summary>" --body "Closes #<issue_number>
+     gh pr create --base develop --title "<type>(<scope>): <summary>" --body "Refs #<issue_number>
 
      ## Summary of Changes
      - ..."
      ```
+     Use `Refs`, **not** `Closes`/`Fixes`/`Resolves`. GitHub honours closing keywords only when the PR targets the repository's **default branch**, which is `main`. On a `develop`-targeted PR the keyword is silently ignored — no linked issue, no autoclose on merge — so `Closes #N` reads as a promise nothing keeps. Close the issue manually after the merge lands on `develop` and its CI is green.
    - **Stacked PRs**: when a slice builds on work that is not merged yet, branch off that parent branch and set the PR base to it instead of `develop`. Targeting `develop` from a child branch makes the PR diff repeat every parent commit. Once the parent merges, drop its commits and retarget:
      ```bash
      git fetch origin develop
@@ -83,6 +84,11 @@ All implementation and bugfix tasks must follow a strict branch-and-PR workflow 
      ```bash
      git checkout develop && git pull
      ```
+   - Close the linked issue yourself once `develop` is green. The PR description only carries `Refs #<issue_number>`, so nothing closes it automatically:
+     ```bash
+     gh issue close <issue_number> --reason completed
+     ```
+   - Exception: a hotfix PR targeting `main` (§8) *does* use `Closes #<issue>`, because `main` is the default branch and the keyword works there. Do not add a second manual close for those.
 
 6. **Release Lifecycle (Promoting `develop` to `main`)**, per repository:
    - Each repository releases on its own cadence. The engine (`omawarden/omawarden`) and the Overlay (`omawarden/omarchy-bitwarden-plugin`) never share a bump commit.
@@ -129,5 +135,6 @@ All implementation and bugfix tasks must follow a strict branch-and-PR workflow 
         git push -u origin HEAD
         gh pr create --base main --title "fix: <description>" --body "Closes #<issue>"
         ```
+        `Closes` is correct here and only here: `main` is the default branch, so GitHub links the issue and closes it on merge. A hotfix PR does not need the manual close described in §5.
      5. After review and merge with Merge commit, `auto-tag.yml` tags the patch release, publishes artifacts, and automatically syncs `main` back into `develop`.
      6. `develop` retains its ongoing `-dev` cycle without disruption.
