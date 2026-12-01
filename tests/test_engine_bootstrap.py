@@ -71,9 +71,14 @@ class EngineBootstrapGate(unittest.TestCase):
         fired = published_runs(ENGINE)
         self.assertEqual(fired, [], msg=f"publish workflows fired during bootstrap: {fired}")
 
-    def test_plugin_repository_still_untouched(self):
-        plugin_head = gh_api(f"repos/{DEST}/commits/develop", "--jq", ".sha")
-        self.assertEqual(plugin_head, PRE_TRANSFER_DEVELOP_SHA, msg="plugin repository was modified")
+    def test_plugin_repository_stayed_untouched_until_authorization(self):
+        # The hard stop was released for #7, so develop legitimately advanced.
+        # The transfer commit must still be the merge base of that advance.
+        compare = json.loads(
+            gh_api(f"repos/{DEST}/compare/{PRE_TRANSFER_DEVELOP_SHA}...develop")
+        )
+        self.assertIn(compare["status"], ("ahead", "identical"))
+        self.assertEqual(compare["merge_base_commit"]["sha"], PRE_TRANSFER_DEVELOP_SHA)
 
 
 if __name__ == "__main__":

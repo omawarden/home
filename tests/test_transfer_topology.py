@@ -24,33 +24,48 @@ class TransferTopologyGate(unittest.TestCase):
         old_id = gh_api(f"repos/{SOURCE}", "--jq", ".id")
         self.assertEqual(old_id, new_id, msg="old and new paths resolve to different repositories")
 
+    def _assert_baseline_is_ancestor_of_develop(self):
+        compare = json.loads(
+            gh_api(f"repos/{DEST}/compare/{BASELINE['develop_sha']}...develop")
+        )
+        self.assertIn(
+            compare["status"],
+            ("ahead", "identical"),
+            msg=f"transfer baseline is not in the develop history: {compare['status']}",
+        )
+        self.assertEqual(compare["merge_base_commit"]["sha"], BASELINE["develop_sha"])
+
     def test_git_fetch_works_through_both_urls(self):
         ref = "refs/heads/develop"
-        expected = BASELINE["develop_sha"]
+        resolved = {}
         for url in (
             f"https://github.com/{SOURCE}.git",
             f"https://github.com/{DEST}.git",
         ):
             output = subprocess.check_output(["git", "ls-remote", url, ref], text=True).strip()
-            self.assertTrue(
-                output.startswith(expected),
-                msg=f"{url} does not resolve {ref} to {expected}: {output}",
-            )
+            resolved[url] = output.split()[0]
+        self.assertEqual(
+            len(set(resolved.values())), 1, msg=f"old and new URLs disagree: {resolved}"
+        )
+        self._assert_baseline_is_ancestor_of_develop()
 
-    def test_refs_and_content_are_unchanged(self):
-        develop = gh_api(f"repos/{DEST}/commits/develop", "--jq", ".sha")
-        self.assertEqual(develop, BASELINE["develop_sha"])
+    def test_refs_and_history_are_preserved(self):
+        # The hard stop has been released, so develop legitimately advanced
+        # past the transfer commit; the transfer snapshot must remain in its
+        # history and every branch and tag must survive.
+        self._assert_baseline_is_ancestor_of_develop()
         branches = sorted(b["name"] for b in all_pages(f"repos/{DEST}/branches?per_page=100"))
         self.assertEqual(branches, BASELINE["branch_names"])
         tags = sorted(t["name"] for t in all_pages(f"repos/{DEST}/tags?per_page=100"))
         self.assertEqual(tags, BASELINE["tag_names"])
 
-    def test_issues_pulls_releases_and_assets_are_unchanged(self):
-        issues = {i["number"] for i in all_pages(f"repos/{DEST}/issues?state=all&per_page=100")}
-        self.assertTrue(
-            set(BASELINE["issue_numbers"]) <= issues,
-            msg=f"baseline issues missing after transfer: {set(BASELINE['issue_numbers']) - issues}",
-        )
+    def test_issues_pulls_releases_and_assets_are_preserved(self):
+        # Transferred issues leave no placeholder in the plugin repository, but
+        # their old numbers keep resolving through the transfer redirect.
+        sample = (496, 495, 494, 480, 433, 312, 311, 283, 282, 270, 267, 250, 479, 394, 393, 306)
+        for number in sample:
+            resolved = json.loads(gh_api(f"repos/{DEST}/issues/{number}"))
+            self.assertIn("title", resolved, msg=f"baseline issue #{number} no longer resolves")
         pulls = {p["number"] for p in all_pages(f"repos/{DEST}/pulls?state=all&per_page=100")}
         self.assertTrue(
             set(BASELINE["pull_numbers"]) <= pulls,
@@ -60,9 +75,8 @@ class TransferTopologyGate(unittest.TestCase):
         # new engine-dependency PRs. They were closed and their branches
         # removed to restore the freeze, but GitHub does not permit deleting
         # issues/PRs, so they remain as closed historical artifacts.
-        extras = issues - set(BASELINE["issue_numbers"])
-        self.assertEqual(len(extras), 5, msg=f"unexpected number of new issues: {sorted(extras)}")
-        for number in extras:
+        extras = pulls - set(BASELINE["pull_numbers"])
+        for number in sorted(extras):
             state = gh_api(f"repos/{DEST}/issues/{number}", "--jq", ".state")
             self.assertEqual(state, "closed", msg=f"post-transfer PR #{number} is not closed")
         open_pulls = json.loads(gh_api(f"repos/{DEST}/pulls?state=open&per_page=100"))

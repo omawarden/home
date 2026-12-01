@@ -27,9 +27,14 @@ class TransferReadinessGate(unittest.TestCase):
             is_empty = json.loads(gh("repo", "view", repo, "--json", "isEmpty"))["isEmpty"]
             self.assertFalse(is_empty, msg=f"{repo} is unexpectedly empty")
 
-    def test_source_repository_content_is_still_untouched(self):
-        head = gh_api(f"repos/{SOURCE}/commits/develop", "--jq", ".sha")
-        self.assertEqual(head, PRE_TRANSFER_DEVELOP_SHA)
+    def test_source_repository_history_and_tags_are_preserved(self):
+        # The hard stop has been released, so develop advanced past the
+        # transfer commit; the transferred history and tags must survive.
+        compare = json.loads(
+            gh_api(f"repos/{SOURCE}/compare/{PRE_TRANSFER_DEVELOP_SHA}...develop")
+        )
+        self.assertIn(compare["status"], ("ahead", "identical"))
+        self.assertEqual(compare["merge_base_commit"]["sha"], PRE_TRANSFER_DEVELOP_SHA)
         tags = json.loads(gh_api(f"repos/{SOURCE}/tags?per_page=100"))
         names = {tag["name"] for tag in tags}
         self.assertIn("omawarden-0.12.2", names)
