@@ -84,30 +84,29 @@ All implementation and bugfix tasks must follow a strict branch-and-PR workflow 
      git checkout develop && git pull
      ```
 
-6. **Release Lifecycle (Promoting `develop` to `main`)**:
-   - Releases are automated via GitHub Actions when a version bump commit is merged from `develop` into `main`.
-   - To prepare a release on `develop`:
+6. **Release Lifecycle (Promoting `develop` to `main`)**, per repository:
+   - Each repository releases on its own cadence. The engine (`omawarden/omawarden`) and the Overlay (`omawarden/omarchy-bitwarden-plugin`) never share a bump commit.
+   - To prepare a release on `develop`, run the task inside the repository you are releasing:
      ```bash
-     # Single component bump:
-     mise run bump cli <version>        # e.g., 0.5.2
-     mise run bump plugin <version>     # e.g., 0.7.2
+     # Engine: writes the workspace version and refreshes Cargo.lock
+     mise run bump <version>            # e.g., 0.12.3
 
-     # Both components:
-     mise run bump all <cli_version> <plugin_version>  # e.g., 0.5.2 0.7.2
+     # Overlay: writes manifest.json
+     mise run bump <version>            # e.g., 0.15.1
 
      git push origin develop
      ```
-   - Pushing a `bump:` commit to `develop` automatically triggers the **Auto Release PR** workflow (`.github/workflows/auto-release-pr.yml`), which opens or updates a Release PR from `develop` to `main` with changelog previews.
+   - Pushing a `bump:` commit to `develop` triggers that repository's **Auto Release PR** workflow (`.github/workflows/auto-release-pr.yml`), which opens or updates a Release PR from `develop` to `main` with a changelog preview scoped to that repository.
    - Review and merge the Release PR on GitHub using **Merge commit** (to preserve full Git commit history between `develop` and `main`).
      > **Warning**: **Never use Squash merge on Release PRs targeting `main`!** Squash merging squashes all conventional commits into a single commit, causing `git-cliff` on `main` to lose individual `feat`, `fix`, `sec` commits when generating release notes.
-   - Upon merging to `main`, the **Auto Tag on Release** workflow (`.github/workflows/auto-tag.yml`) automatically detects version changes, tags the release (`omawarden-<version>` and/or `omarchy-bitwarden-<version>`), dispatches the build and package workflows (`release-omawarden.yml` / `release-plugin.yml`), and automatically syncs `main` back into `develop` to keep branch histories aligned.
+   - Upon merging to `main`, that repository's **Auto Tag on Release** workflow (`.github/workflows/auto-tag.yml`) tags the release — `omawarden-<version>` in the engine, `omarchy-bitwarden-<version>` in the Overlay — dispatches its build and packaging workflows, and syncs `main` back into `develop` to keep branch histories aligned.
+   - Release identity is repository-local: engine tags never appear in the plugin repository (and vice versa), and a plugin release does not wait for an engine release.
 
-7. **Initiating Next Development Cycle (`bump-dev`)**:
-   - Once a release is tagged and `main` is synced back to `develop`, initiate the next development cycle on `develop`:
+7. **Initiating Next Development Cycle (`bump-dev`)**, per repository:
+   - Once a release is tagged and `main` is synced back to `develop`, start the next development cycle in the repository that released:
      ```bash
      git checkout develop && git pull
-     mise run bump-dev all <next_cli_ver>-dev <next_plugin_ver>-dev
-     # e.g., mise run bump-dev all 0.12.0-dev 0.15.0-dev
+     mise run bump-dev <next_version>-dev   # e.g., 0.12.4-dev or 0.15.2-dev
      git push origin develop
      ```
    - `mise run bump-dev` creates a `bump(dev):` commit. The **Auto Release PR** workflow explicitly ignores `-dev` bumps, preventing premature Release PRs.
@@ -115,16 +114,15 @@ All implementation and bugfix tasks must follow a strict branch-and-PR workflow 
 
 8. **Emergency Hotfix Lifecycle (Patching `main` directly)**:
    - When a critical bug in production requires an immediate patch release while `develop` contains unreleased next-version features:
-     1. Branch directly off `main`:
+     1. Branch directly off `main` in the affected repository:
         ```bash
         git checkout main && git pull
         git checkout -b fix/<description>
         ```
-     2. Implement the fix, run `./scripts/test-all.sh`.
-     3. Bump patch version on the hotfix branch:
+     2. Implement the fix and run the repository's tests (`mise run test` in the Overlay, `cargo test` in the engine).
+     3. Bump the patch version on the hotfix branch:
         ```bash
-        mise run bump plugin <patch_version>   # e.g., 0.14.1
-        # or mise run bump all <cli_patch> <plugin_patch>
+        mise run bump <patch_version>   # e.g., 0.15.2 or 0.12.3
         ```
      4. Push and open PR targeting `main`:
         ```bash
