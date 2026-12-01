@@ -57,8 +57,15 @@ class EngineSelfSufficientGate(unittest.TestCase):
             self.assertNotIn("omawarden/Cargo.toml", body)
             self.assertIn('"Cargo.toml"', body)
         aur = file_at(ENGINE, ".github/workflows/release-aur-git.yml")
+        # The VCS package no longer seeds a literal version. `pkgver` must be
+        # computed from the checked-out tree so the published metadata tracks
+        # the source; asserting a literal seed broke as soon as the workflow
+        # moved to runtime computation.
         self.assertNotIn("pkgver=0.8.0", aur)
-        self.assertIn("pkgver=0.12.2", aur)
+        self.assertNotRegex(aur, r"pkgver=\d+\.\d+\.\d+", msg="pkgver must not be a literal seed")
+        self.assertIn("pkgver=@PKGVER@", aur)
+        self.assertIn("pkgver()", aur)
+        self.assertIn("git rev-list --count HEAD", aur)
         self.assertNotIn("omarchy-bitwarden::git+", aur)
         self.assertIn("omawarden::git+", aur)
 

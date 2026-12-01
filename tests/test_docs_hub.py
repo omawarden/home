@@ -10,7 +10,15 @@ class DocsHubGate(unittest.TestCase):
     def test_all_adrs_present_with_original_numbering(self):
         files = sorted(ADR_DIR.glob("[0-9][0-9][0-9][0-9]-*.md"))
         numbers = [int(path.name[:4]) for path in files]
-        self.assertEqual(numbers, list(range(1, 41)))
+        # Numbering is preserved across the split, and new ADRs keep appending.
+        # Assert contiguous, gap-free numbering from 1 rather than a frozen
+        # upper bound: a hardcoded range turns every new ADR into a gate
+        # failure, which is the wrong signal for normal development.
+        self.assertEqual(
+            numbers,
+            list(range(1, len(numbers) + 1)),
+            msg="ADR numbers must be contiguous and start at 1",
+        )
         for path in files:
             first_line = path.read_text(encoding="utf-8").splitlines()[0]
             self.assertTrue(
