@@ -1,0 +1,49 @@
+name: Org PR Permission Probe
+
+# Temporary probe: the only reliable way to observe the organization's
+# "Allow GitHub Actions to create and approve pull requests" setting from a
+# token without `admin:org` is to try it. The job opens a pull request from a
+# throwaway branch, records whether the API allowed it, then closes the pull
+# request and deletes the branch.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  probe:
+    name: Try to open a pull request
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Attempt a pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -u
+          BRANCH="ci/pr-permission-probe-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git commit --allow-empty -m "chore: probe Actions pull request permission"
+          git push origin "$BRANCH"
+
+          if gh pr create --base main --head "$BRANCH" \
+              --title "probe: Actions can create pull requests" \
+              --body "Temporary probe opened by the organization pull-request permission check." \
+              2>/tmp/pr_create.err; then
+            echo "RESULT: allowed — Actions can create pull requests"
+            gh pr close "$BRANCH" --delete-branch
+          else
+            echo "RESULT: blocked — Actions cannot create pull requests"
+            cat /tmp/pr_create.err
+            git push origin --delete "$BRANCH" || true
+          fi
