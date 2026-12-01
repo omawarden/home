@@ -5,6 +5,7 @@ from gh_support import (
     DEST,
     ENGINE,
     MIGRATION_CUTOFF,
+    ROLLING_RELEASE_TAGS,
     all_pages,
     file_at,
     gh_api,
@@ -137,6 +138,11 @@ class EngineSelfSufficientGate(unittest.TestCase):
             msg=f"migrated releases missing: {sorted(expected - set(migrated))}",
         )
         for tag in sorted(expected):
+            if tag in ROLLING_RELEASE_TAGS:
+                # Rolling dev snapshots are rebuilt by the engine's dev
+                # workflow; only their existence is a migration property.
+                self.assertIn(tag, migrated)
+                continue
             with self.subTest(tag=tag):
                 self.assertEqual(
                     migrated[tag]["body"], source[tag]["body"], msg=f"{tag}: notes changed"
@@ -162,7 +168,9 @@ class EngineSelfSufficientGate(unittest.TestCase):
         source = {r["tag_name"]: r for r in all_pages(f"repos/{DEST}/releases?per_page=100")}
         migrated = {r["tag_name"]: r for r in all_pages(f"repos/{ENGINE}/releases?per_page=100")}
         for tag, rel in sorted(migrated.items()):
-            if rel["prerelease"]:
+            if rel["prerelease"] or tag not in source:
+                # New releases published after the migration have no source
+                # counterpart to compare against.
                 continue
             with self.subTest(tag=tag):
                 want = {a["name"]: a["size"] for a in source[tag]["assets"]}

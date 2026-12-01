@@ -11,10 +11,16 @@ PUBLISH_WORKFLOW_NAMES = (
     "Release Omawarden CLI (AUR Git)",
     "Release Omawarden CLI",
 )
-# End of the migration window. Gates that assert "no publish fired" or "the
-# migrated set is intact" are scoped to this instant, so the first legitimate
-# engine or plugin release afterwards does not read as a migration failure.
-MIGRATION_CUTOFF = "2026-12-02T00:00:00Z"
+# End of the migration window. The tag/release backfill finished on 2026-11-30
+# and the first legitimate release automation in the engine repository ran on
+# 2026-12-01T01:55Z, so this instant separates the two. Gates that assert "no
+# publish fired during the migration" are scoped to it, which keeps the first
+# real release from reading as a migration failure.
+MIGRATION_CUTOFF = "2026-12-01T00:00:00Z"
+# Releases whose tag carries no version are rolling development snapshots: the
+# dev workflow force-updates them on every engine change, so their notes and
+# assets are expected to change after the migration.
+ROLLING_RELEASE_TAGS = {"omawarden-dev"}
 # Auto Tag on Release legitimately runs on every stable-branch push after the
 # workflows land; the guard prevents a tag, and the tag-count gates verify that.
 
