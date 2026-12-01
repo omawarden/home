@@ -1,7 +1,7 @@
 # ADR 0033: Overlay Cipher Mutation and Zero-Argv Edit Contract
 
 ## Status
-Accepted
+Accepted — Section 3's Organization Read-Only Guard is superseded by [ADR 0038](0038-organization-collection-write-boundary-and-permission-policy.md).
 
 ## Context
 While `omawarden` already supports creating, editing, favoriting, and deleting **Login** and **Secure Note** ciphers from the terminal (ADR-0027, ADR-0032), and `omawarden-app` exposes cipher mutations through an in-process Rust bridge, the Quickshell QML **Overlay** (`OmarchyBitwarden.qml`) remained read-only for standard vault items.
@@ -26,6 +26,7 @@ We extend `omawarden vault edit <target>` with `--stdin` and `--from-json <path>
 - If the resulting diff is empty, the modal closes without spawning a subprocess.
 
 ### 3. Direct Inspector Favorite Toggle & Two-Tier Delete Confirmation
+> The **Organization Read-Only Guard** in this section is superseded by [ADR 0038](0038-organization-collection-write-boundary-and-permission-policy.md). The Favorite toggle and two-tier delete behavior remain in force.
 - **Favorite Toggle**: Favoriting is decoupled from `CipherFormModal` and placed directly in the `ItemInspector.qml` header (and bound to `Ctrl+B` / **Action Palette**), using optimistic UI state updates backed by `omawarden vault edit <id> --stdin --json` with `{"favorite": <bool>}` and automatic rollback on failure.
 - **Delete Confirmation (`CipherDeleteModal.qml`)**: Deletion defaults to soft-delete (`omawarden vault delete <id> --yes --json`, moving the cipher to **Trash**) and provides an explicit `"Delete permanently (skip Trash)"` toggle inside the modal that switches to danger styling and invokes `--permanent`.
 - **Organization Read-Only Guard**: Edit, Delete, and Favorite controls remain visible on **Organization**-owned **Login** and **Secure Note** ciphers for layout consistency, but triggering them immediately surfaces `"Organization ciphers are read-only."` without opening a mutation modal.

@@ -1,7 +1,7 @@
 # ADR 0027: Conditional Vault Snapshot Publication
 
 ## Status
-Proposed
+Accepted
 
 ## Context
 A full sync started before a cipher create can return an older snapshot after the
