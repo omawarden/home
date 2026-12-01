@@ -1,7 +1,7 @@
 # ADR 0024: Vault-Backed OpenSSH Agent with Notification Prompts
 
 ## Status
-Proposed
+Accepted
 
 ## Context
 `omawarden` could generate, import and export SSH keys (ADR 0005) but could not use them: keys had to be exported to disk or loaded into another agent. The README lists the missing OpenSSH agent as a gap compared with `rbw`.

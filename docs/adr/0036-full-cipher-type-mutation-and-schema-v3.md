@@ -34,7 +34,7 @@ Extending mutation parity to all five Bitwarden cipher types required settling f
 
 ### 4. Uniform Delete & Favorite Across All Personal Ciphers
 - Soft-delete (**Trash**), permanent delete, and Favorite (`Ctrl+B` / Inspector header toggle) are enabled for all five personal cipher types (**Login**, **Secure Note**, **Card**, **Identity**, **SSH Key**).
-- **Organization** ciphers remain strictly read-only across all mutation paths (ADR-0033).
+- **Organization** ciphers follow the permission-aware write boundary in [ADR 0038](0038-organization-collection-write-boundary-and-permission-policy.md), which supersedes the earlier blanket read-only guard (ADR-0033 Section 3).
 
 ### 5. CLI Interface Division & Zero-Argv Enforcement
 - `omawarden vault create` exposes `card` and `identity` subcommands with non-sensitive metadata flags alongside `--stdin` and `--from-json`.

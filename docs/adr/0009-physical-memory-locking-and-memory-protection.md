@@ -1,7 +1,7 @@
 # ADR 0009: Physical Memory Locking (mlock) and Anti-Dumping Protection for Cryptographic Secrets
 
 ## Status
-Proposed
+Accepted
 
 ## Context
 
