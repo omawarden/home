@@ -11,10 +11,6 @@ BASELINE = json.loads(
     )
 )
 
-# Pull requests opened by the migration itself: the repository slim (#503), the
-# release-note scope fix (#504) and the 0.15.1 release PR (#505).
-MIGRATION_PULLS = {503, 504, 505}
-
 
 class TransferTopologyGate(unittest.TestCase):
     def test_destination_is_canonical_and_old_url_redirects(self):
@@ -88,22 +84,9 @@ class TransferTopologyGate(unittest.TestCase):
         )
         # Dependabot re-scanned immediately after the transfer and opened five
         # new engine-dependency PRs. They were closed and their branches
-        # removed to restore the freeze, but GitHub does not permit deleting
-        # issues/PRs, so they remain as closed historical artifacts.
-        extras = pulls - set(BASELINE["pull_numbers"])
-        for number in sorted(extras - MIGRATION_PULLS):
-            state = gh_api(f"repos/{DEST}/issues/{number}", "--jq", ".state")
-            self.assertEqual(state, "closed", msg=f"post-transfer PR #{number} is not closed")
-        # The only pull requests this migration may leave open are its own
-        # release PRs, which wait for maintainer verification.
-        open_pulls = {
-            p["number"]
-            for p in json.loads(gh_api(f"repos/{DEST}/pulls?state=open&per_page=100"))
-        }
-        self.assertTrue(
-            open_pulls <= MIGRATION_PULLS,
-            msg=f"unexpected open pull requests: {sorted(open_pulls - MIGRATION_PULLS)}",
-        )
+        # removed to restore the freeze. The freeze is over: pull requests
+        # opened after the transfer are normal development, so the gate only
+        # checks that the baseline set above survived.
         releases = all_pages(f"repos/{DEST}/releases?per_page=100")
         self.assertTrue(
             set(BASELINE["release_tags"]) <= {r["tag_name"] for r in releases},
