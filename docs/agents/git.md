@@ -104,8 +104,24 @@ All implementation and bugfix tasks must follow a strict branch-and-PR workflow 
      ```
    - Pushing a `bump:` commit to `develop` triggers that repository's **Auto Release PR** workflow (`.github/workflows/auto-release-pr.yml`), which opens or updates a Release PR from `develop` to `main` with a changelog preview scoped to that repository.
    - Review and merge the Release PR on GitHub using **Merge commit** (to preserve full Git commit history between `develop` and `main`).
-     > **Warning**: **Never use Squash merge on Release PRs targeting `main`!** Squash merging squashes all conventional commits into a single commit, causing `git-cliff` on `main` to lose individual `feat`, `fix`, `sec` commits when generating release notes.
-   - Upon merging to `main`, that repository's **Auto Tag on Release** workflow (`.github/workflows/auto-tag.yml`) tags the release — `omawarden-<version>` in the engine, `omarchy-bitwarden-<version>` in the Overlay — dispatches its build and packaging workflows, and syncs `main` back into `develop` to keep branch histories aligned.
+     > **Warning**: **Never use Squash merge on Release PRs targeting `main`!** A squash merge preserves the *content* — the tagged commit's tree is byte-identical to the release PR head's tree — so it silently corrupts the two things that are not content:
+     >
+     > 1. **History.** The PR's commits collapse into one with a single parent, so no `develop` commit is reachable from the tag. `origin/main` then stops being an ancestor of `develop` (`git merge-base --is-ancestor origin/main origin/develop` exits non-zero) and the branches stay diverged.
+     > 2. **Release notes.** `git-cliff` walks the commits between the previous tag and this one, so it only sees what squash left on `main`'s line. PR #24's 45 commits became one, the range held 9 commits, and cliff's filters kept 2 — `omawarden-0.20.0` shipped that two-entry body. 33 of the 35 commit links in the hand-edited replacement point at `develop` commits the tag cannot reach.
+     >
+     > The divergence is not cosmetic. Because the trees are identical but the histories are not, git's merge base for the next `develop` → `main` PR is the pre-squash `main` tip, so both sides look like they changed the same lines: before the branches were reconnected, merging `develop` into `main` conflicted in 4 files on content that was already correct.
+   - Upon merging to `main`, that repository's **Auto Tag on Release** workflow (`.github/workflows/auto-tag.yml`) tags the release — `omawarden-<version>` in the engine, `omarchy-bitwarden-<version>` in the Overlay — and dispatches its build and packaging workflows. It does nothing else: the engine's workflow has no sync step, and although the Overlay's still carries one, treat the sync as a separate step you perform and verify yourself.
+   - Syncing `main` back into `develop` is a **manual** step, not part of tagging. Do it before starting the next release cycle, and use a real merge:
+     ```bash
+     git checkout develop && git pull
+     git merge --no-ff origin/main -m "chore: sync main back to develop"
+     git push origin develop
+     ```
+     Afterwards, confirm the histories are aligned:
+     ```bash
+     git merge-base --is-ancestor origin/main origin/develop && echo aligned
+     ```
+     Do **not** use `git merge -s ours` as a shortcut. It does record the merge, so `main` becomes an ancestor of `develop` and the check above passes, but it takes nothing from `main`: anything that exists only there is dropped without a conflict to review, and the next release then deletes it from `main` silently. A real merge surfaces that assumption as a conflict instead of hiding it.
    - Release identity is repository-local: engine tags never appear in the plugin repository (and vice versa), and a plugin release does not wait for an engine release.
 
 7. **Initiating Next Development Cycle (`bump-dev`)**, per repository:
@@ -136,5 +152,5 @@ All implementation and bugfix tasks must follow a strict branch-and-PR workflow 
         gh pr create --base main --title "fix: <description>" --body "Closes #<issue>"
         ```
         `Closes` is correct here and only here: `main` is the default branch, so GitHub links the issue and closes it on merge. A hotfix PR does not need the manual close described in §5.
-     5. After review and merge with Merge commit, `auto-tag.yml` tags the patch release, publishes artifacts, and automatically syncs `main` back into `develop`.
+     5. After review and merge with Merge commit, `auto-tag.yml` tags the patch release and publishes artifacts. It does not sync `main` back into `develop` — do that manually as described in §6.
      6. `develop` retains its ongoing `-dev` cycle without disruption.
