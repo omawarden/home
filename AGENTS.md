@@ -8,7 +8,7 @@ GitHub Issues in `omawarden/home` hold org-wide specs and decisions; project cod
 
 ### Triage labels
 
-Five canonical roles (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`) shared by the engineering skills. See `docs/agents/triage-labels.md`.
+Five canonical roles (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`) shared by the engineering skills, plus an orthogonal `project:` axis naming the repository an issue acts on. See `docs/agents/triage-labels.md`.
 
 ### Domain docs
 
