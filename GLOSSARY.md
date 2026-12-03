@@ -22,6 +22,10 @@ _Avoid_: Engine, command runner, CLI core
 The Spotlight-style floating QML desktop window that provides keyboard-driven search, credential inspection, and actions.
 _Avoid_: Modal window, popup, main window, app window
 
+**Omawarden App**:
+The standalone cross-platform desktop client for managing vaults, inspecting credentials, and editing ciphers outside the Omarchy shell.
+_Avoid_: Desktop app, native app, GUI client, standalone window
+
 **Keyring**:
 The system-backed credential store subsystem (such as FreeDesktop Secret Service on Linux or macOS Keychain) used to persist tokens and API secrets without writing plaintext to disk.
 _Avoid_: Token cache, plaintext credential file, local secret cache

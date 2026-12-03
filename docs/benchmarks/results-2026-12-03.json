@@ -1,0 +1,794 @@
+{
+  "environment": {
+    "timestamp": "2026-12-03T00:39:48Z",
+    "cpu": "AMD Ryzen 7 8845HS w/ Radeon 780M Graphics",
+    "cpu_cores": 16,
+    "ram_gib": 27.2,
+    "kernel": "7.2.15-4-omarchy",
+    "omawarden_version": "omawarden 0.20.0 (4d047c1 2026-12-01)",
+    "quickshell_version": "Quickshell 0.3.2 (revision 2b4501a282689792b62e94f3fb30d8f512324fe6, distributed by Omarchy)",
+    "overlay_commit": "6b0d721e",
+    "app_commit": "4b4c4af",
+    "monitors": [
+      {
+        "name": "eDP-1",
+        "width": 2880,
+        "height": 1800,
+        "scale": 1.8,
+        "refreshRate": 120.0
+      },
+      {
+        "name": "HDMI-A-1",
+        "width": 3840,
+        "height": 2160,
+        "scale": 2,
+        "refreshRate": 60.0
+      },
+      {
+        "name": "DP-1",
+        "width": 3240,
+        "height": 2160,
+        "scale": 2,
+        "refreshRate": 59.999
+      }
+    ]
+  },
+  "static_footprint": {
+    "omawarden_cli_engine_mb": 10.89,
+    "overlay_plugin_kb": 811.3,
+    "app_binary_mb": 39.67,
+    "app_package_dir_mb": 39.98,
+    "app_tarball_mb": 15.74
+  },
+  "baselines": {
+    "qs_empty": {
+      "mode": "empty",
+      "geometry": "880x560",
+      "memory": {
+        "samples": [
+          {
+            "rss_mb": 260.01,
+            "pss_mb": 218.01,
+            "pss_anon_mb": 114.39,
+            "heap_mb": 0.0
+          },
+          {
+            "rss_mb": 260.01,
+            "pss_mb": 218.01,
+            "pss_anon_mb": 114.39,
+            "heap_mb": 0.0
+          },
+          {
+            "rss_mb": 260.01,
+            "pss_mb": 218.01,
+            "pss_anon_mb": 114.39,
+            "heap_mb": 0.0
+          }
+        ],
+        "rss_mb": 260.01,
+        "pss_mb": 218.01,
+        "pss_anon_mb": 114.39,
+        "heap_mb": 0.0
+      },
+      "idle_cpu_pct": 0.0,
+      "markers": {
+        "ready_line": "\u001b[34m DEBUG\u001b[97m qml\u001b[0m: BENCH_READY 1796258388914"
+      }
+    },
+    "overlay_locked": {
+      "mode": "locked",
+      "geometry": "880x560",
+      "memory": {
+        "samples": [
+          {
+            "rss_mb": 330.46,
+            "pss_mb": 280.15,
+            "pss_anon_mb": 166.05,
+            "heap_mb": 0.0
+          },
+          {
+            "rss_mb": 330.46,
+            "pss_mb": 280.15,
+            "pss_anon_mb": 166.05,
+            "heap_mb": 0.0
+          },
+          {
+            "rss_mb": 330.46,
+            "pss_mb": 280.15,
+            "pss_anon_mb": 166.05,
+            "heap_mb": 0.0
+          }
+        ],
+        "rss_mb": 330.46,
+        "pss_mb": 280.15,
+        "pss_anon_mb": 166.05,
+        "heap_mb": 0.0
+      },
+      "idle_cpu_pct": 0.0,
+      "markers": {
+        "ready_line": "\u001b[34m DEBUG\u001b[97m qml\u001b[0m: BENCH_READY 66"
+      }
+    },
+    "app_locked": {
+      "mode": "locked",
+      "geometry": "948x1046",
+      "memory": {
+        "samples": [
+          {
+            "rss_mb": 145.59,
+            "pss_mb": 116.81,
+            "pss_anon_mb": 35.99,
+            "heap_mb": 8.77
+          },
+          {
+            "rss_mb": 145.59,
+            "pss_mb": 116.81,
+            "pss_anon_mb": 35.99,
+            "heap_mb": 8.77
+          },
+          {
+            "rss_mb": 144.89,
+            "pss_mb": 116.12,
+            "pss_anon_mb": 35.99,
+            "heap_mb": 8.77
+          }
+        ],
+        "rss_mb": 145.59,
+        "pss_mb": 116.81,
+        "pss_anon_mb": 35.99,
+        "heap_mb": 8.77
+      },
+      "idle_cpu_pct": 0.0
+    }
+  },
+  "scales": {
+    "100": {
+      "vault": {
+        "cipher_count": 100,
+        "folder_count": 12,
+        "type_counts": {
+          "login": 70,
+          "note": 15,
+          "card": 10,
+          "identity": 5
+        },
+        "data_file_bytes": 106239,
+        "json_bytes": 105064
+      },
+      "daemon": {
+        "pid": 3416938,
+        "unlock_ms": 17.37,
+        "rss_mb": 10.08
+      },
+      "ipc": {
+        "returned_count": 100,
+        "json_bytes": 105064,
+        "cli_list_peak_rss_mb": 11.91,
+        "cli_list_ms": {
+          "count": 7,
+          "min": 27.39,
+          "median": 31.143,
+          "p95": 32.679,
+          "max": 33.082
+        },
+        "socket_list_ms": {
+          "count": 7,
+          "min": 20.848,
+          "median": 21.942,
+          "p95": 23.959,
+          "max": 24.255
+        },
+        "cli_status_ms": {
+          "count": 7,
+          "min": 3.796,
+          "median": 4.13,
+          "p95": 4.372,
+          "max": 4.423
+        },
+        "socket_status_ms": {
+          "count": 7,
+          "min": 0.742,
+          "median": 0.772,
+          "p95": 0.959,
+          "max": 0.997
+        },
+        "cli_totp_ms": {
+          "count": 7,
+          "min": 3.128,
+          "median": 3.785,
+          "p95": 4.126,
+          "max": 4.152
+        },
+        "socket_totp_ms": {
+          "count": 7,
+          "min": 0.267,
+          "median": 0.308,
+          "p95": 0.417,
+          "max": 0.453
+        },
+        "cli_get_ms": {
+          "count": 7,
+          "min": 3.326,
+          "median": 3.475,
+          "p95": 3.834,
+          "max": 3.86
+        },
+        "socket_get_ms": {
+          "count": 7,
+          "min": 0.408,
+          "median": 0.503,
+          "p95": 0.558,
+          "max": 0.565
+        }
+      },
+      "app_filter_micro_ms": {
+        "github": {
+          "count": 15,
+          "min": 0.022,
+          "median": 0.028,
+          "p95": 0.223,
+          "max": 0.586
+        },
+        "bank": {
+          "count": 15,
+          "min": 0.014,
+          "median": 0.02,
+          "p95": 0.527,
+          "max": 1.675
+        },
+        "recovery": {
+          "count": 15,
+          "min": 0.014,
+          "median": 0.02,
+          "p95": 0.024,
+          "max": 0.025
+        },
+        "zzzz-nomatch": {
+          "count": 15,
+          "min": 0.015,
+          "median": 0.027,
+          "p95": 0.049,
+          "max": 0.071
+        },
+        "<empty>": {
+          "count": 15,
+          "min": 0,
+          "median": 0,
+          "p95": 0.0,
+          "max": 0
+        }
+      },
+      "overlay_unlocked": {
+        "mode": "unlocked",
+        "geometry": "880x560",
+        "memory": {
+          "samples": [
+            {
+              "rss_mb": 328.7,
+              "pss_mb": 277.76,
+              "pss_anon_mb": 161.53,
+              "heap_mb": 0.0
+            },
+            {
+              "rss_mb": 328.7,
+              "pss_mb": 276.62,
+              "pss_anon_mb": 161.53,
+              "heap_mb": 0.0
+            },
+            {
+              "rss_mb": 328.7,
+              "pss_mb": 276.62,
+              "pss_anon_mb": 161.53,
+              "heap_mb": 0.0
+            }
+          ],
+          "rss_mb": 328.7,
+          "pss_mb": 276.62,
+          "pss_anon_mb": 161.53,
+          "heap_mb": 0.0
+        },
+        "idle_cpu_pct": 0.0,
+        "markers": {
+          "ready_line": "\u001b[34m DEBUG\u001b[97m qml\u001b[0m: BENCH_READY 88"
+        }
+      },
+      "overlay_hidden": {
+        "mode": "hidden",
+        "geometry": "880x560",
+        "memory": {
+          "samples": [
+            {
+              "rss_mb": 335.41,
+              "pss_mb": 283.44,
+              "pss_anon_mb": 169.99,
+              "heap_mb": 0.0
+            },
+            {
+              "rss_mb": 335.41,
+              "pss_mb": 283.44,
+              "pss_anon_mb": 169.99,
+              "heap_mb": 0.0
+            },
+            {
+              "rss_mb": 335.41,
+              "pss_mb": 283.44,
+              "pss_anon_mb": 169.99,
+              "heap_mb": 0.0
+            }
+          ],
+          "rss_mb": 335.41,
+          "pss_mb": 283.44,
+          "pss_anon_mb": 169.99,
+          "heap_mb": 0.0
+        },
+        "idle_cpu_pct": 0.0,
+        "markers": {
+          "ready_line": "\u001b[34m DEBUG\u001b[97m qml\u001b[0m: BENCH_READY 71"
+        }
+      },
+      "app_unlocked": {
+        "mode": "unlocked",
+        "geometry": "948x1046",
+        "memory": {
+          "samples": [
+            {
+              "rss_mb": 145.66,
+              "pss_mb": 116.45,
+              "pss_anon_mb": 36.05,
+              "heap_mb": 9.24
+            },
+            {
+              "rss_mb": 145.66,
+              "pss_mb": 116.45,
+              "pss_anon_mb": 36.05,
+              "heap_mb": 9.24
+            },
+            {
+              "rss_mb": 145.66,
+              "pss_mb": 116.45,
+              "pss_anon_mb": 36.05,
+              "heap_mb": 9.24
+            }
+          ],
+          "rss_mb": 145.66,
+          "pss_mb": 116.45,
+          "pss_anon_mb": 36.05,
+          "heap_mb": 9.24
+        },
+        "idle_cpu_pct": 0.0
+      }
+    },
+    "1000": {
+      "vault": {
+        "cipher_count": 1000,
+        "folder_count": 12,
+        "type_counts": {
+          "login": 700,
+          "note": 150,
+          "card": 100,
+          "identity": 50
+        },
+        "data_file_bytes": 1039757,
+        "json_bytes": 1052682
+      },
+      "daemon": {
+        "pid": 3428565,
+        "unlock_ms": 49.16,
+        "rss_mb": 23.43
+      },
+      "ipc": {
+        "returned_count": 1000,
+        "json_bytes": 1052682,
+        "cli_list_peak_rss_mb": 21.71,
+        "cli_list_ms": {
+          "count": 7,
+          "min": 214.343,
+          "median": 224.735,
+          "p95": 225.373,
+          "max": 225.539
+        },
+        "socket_list_ms": {
+          "count": 7,
+          "min": 170.589,
+          "median": 178.554,
+          "p95": 185.02,
+          "max": 186.409
+        },
+        "cli_status_ms": {
+          "count": 7,
+          "min": 15.889,
+          "median": 16.752,
+          "p95": 17.776,
+          "max": 17.918
+        },
+        "socket_status_ms": {
+          "count": 7,
+          "min": 4.579,
+          "median": 5.145,
+          "p95": 6.568,
+          "max": 7.086
+        },
+        "cli_totp_ms": {
+          "count": 7,
+          "min": 8.762,
+          "median": 9.479,
+          "p95": 9.923,
+          "max": 10.067
+        },
+        "socket_totp_ms": {
+          "count": 7,
+          "min": 1.891,
+          "median": 2.142,
+          "p95": 2.478,
+          "max": 2.562
+        },
+        "cli_get_ms": {
+          "count": 7,
+          "min": 10.247,
+          "median": 10.706,
+          "p95": 11.056,
+          "max": 11.099
+        },
+        "socket_get_ms": {
+          "count": 7,
+          "min": 1.835,
+          "median": 2.306,
+          "p95": 2.458,
+          "max": 2.463
+        }
+      },
+      "app_filter_micro_ms": {
+        "github": {
+          "count": 15,
+          "min": 0.159,
+          "median": 0.191,
+          "p95": 2.865,
+          "max": 5.55
+        },
+        "bank": {
+          "count": 15,
+          "min": 0.112,
+          "median": 0.16,
+          "p95": 0.186,
+          "max": 0.206
+        },
+        "recovery": {
+          "count": 15,
+          "min": 0.166,
+          "median": 0.176,
+          "p95": 0.185,
+          "max": 0.187
+        },
+        "zzzz-nomatch": {
+          "count": 15,
+          "min": 0.17,
+          "median": 0.179,
+          "p95": 0.353,
+          "max": 0.611
+        },
+        "<empty>": {
+          "count": 15,
+          "min": 0,
+          "median": 0,
+          "p95": 0.0,
+          "max": 0
+        }
+      },
+      "overlay_unlocked": {
+        "mode": "unlocked",
+        "geometry": "880x560",
+        "memory": {
+          "samples": [
+            {
+              "rss_mb": 340.37,
+              "pss_mb": 288.18,
+              "pss_anon_mb": 172.59,
+              "heap_mb": 0.0
+            },
+            {
+              "rss_mb": 340.37,
+              "pss_mb": 288.18,
+              "pss_anon_mb": 172.59,
+              "heap_mb": 0.0
+            },
+            {
+              "rss_mb": 340.37,
+              "pss_mb": 288.18,
+              "pss_anon_mb": 172.59,
+              "heap_mb": 0.0
+            }
+          ],
+          "rss_mb": 340.37,
+          "pss_mb": 288.18,
+          "pss_anon_mb": 172.59,
+          "heap_mb": 0.0
+        },
+        "idle_cpu_pct": 0.0,
+        "markers": {
+          "ready_line": "\u001b[34m DEBUG\u001b[97m qml\u001b[0m: BENCH_READY 60"
+        }
+      },
+      "overlay_hidden": {
+        "mode": "hidden",
+        "geometry": "880x560",
+        "memory": {
+          "samples": [
+            {
+              "rss_mb": 325.69,
+              "pss_mb": 273.73,
+              "pss_anon_mb": 160.78,
+              "heap_mb": 0.0
+            },
+            {
+              "rss_mb": 325.69,
+              "pss_mb": 273.73,
+              "pss_anon_mb": 160.78,
+              "heap_mb": 0.0
+            },
+            {
+              "rss_mb": 325.69,
+              "pss_mb": 273.73,
+              "pss_anon_mb": 160.78,
+              "heap_mb": 0.0
+            }
+          ],
+          "rss_mb": 325.69,
+          "pss_mb": 273.73,
+          "pss_anon_mb": 160.78,
+          "heap_mb": 0.0
+        },
+        "idle_cpu_pct": 0.0,
+        "markers": {
+          "ready_line": "\u001b[34m DEBUG\u001b[97m qml\u001b[0m: BENCH_READY 67"
+        }
+      },
+      "app_unlocked": {
+        "mode": "unlocked",
+        "geometry": "948x1046",
+        "memory": {
+          "samples": [
+            {
+              "rss_mb": 148.89,
+              "pss_mb": 119.87,
+              "pss_anon_mb": 39.27,
+              "heap_mb": 9.23
+            },
+            {
+              "rss_mb": 148.89,
+              "pss_mb": 119.87,
+              "pss_anon_mb": 39.27,
+              "heap_mb": 9.23
+            },
+            {
+              "rss_mb": 148.89,
+              "pss_mb": 119.87,
+              "pss_anon_mb": 39.27,
+              "heap_mb": 9.23
+            }
+          ],
+          "rss_mb": 148.89,
+          "pss_mb": 119.87,
+          "pss_anon_mb": 39.27,
+          "heap_mb": 9.23
+        },
+        "idle_cpu_pct": 0.0
+      }
+    },
+    "5000": {
+      "vault": {
+        "cipher_count": 5000,
+        "folder_count": 12,
+        "type_counts": {
+          "login": 3500,
+          "note": 750,
+          "card": 500,
+          "identity": 250
+        },
+        "data_file_bytes": 5211354,
+        "json_bytes": 5271089
+      },
+      "daemon": {
+        "pid": 3437806,
+        "unlock_ms": 187.92,
+        "rss_mb": 83.64
+      },
+      "ipc": {
+        "returned_count": 5000,
+        "json_bytes": 5271089,
+        "cli_list_peak_rss_mb": 76.64,
+        "cli_list_ms": {
+          "count": 7,
+          "min": 1108.441,
+          "median": 1148.957,
+          "p95": 1262.311,
+          "max": 1305.006
+        },
+        "socket_list_ms": {
+          "count": 7,
+          "min": 924.033,
+          "median": 936.061,
+          "p95": 1018.146,
+          "max": 1024.356
+        },
+        "cli_status_ms": {
+          "count": 7,
+          "min": 70.723,
+          "median": 75.157,
+          "p95": 79.596,
+          "max": 80.3
+        },
+        "socket_status_ms": {
+          "count": 7,
+          "min": 23.202,
+          "median": 24.333,
+          "p95": 27.227,
+          "max": 28.107
+        },
+        "cli_totp_ms": {
+          "count": 7,
+          "min": 34.1,
+          "median": 36.118,
+          "p95": 36.589,
+          "max": 36.713
+        },
+        "socket_totp_ms": {
+          "count": 7,
+          "min": 6.742,
+          "median": 6.803,
+          "p95": 13.322,
+          "max": 13.999
+        },
+        "cli_get_ms": {
+          "count": 7,
+          "min": 39.643,
+          "median": 40.566,
+          "p95": 44.585,
+          "max": 46.039
+        },
+        "socket_get_ms": {
+          "count": 7,
+          "min": 6.968,
+          "median": 8.498,
+          "p95": 9.856,
+          "max": 10.175
+        }
+      },
+      "app_filter_micro_ms": {
+        "github": {
+          "count": 15,
+          "min": 0.911,
+          "median": 1.06,
+          "p95": 1.905,
+          "max": 3.15
+        },
+        "bank": {
+          "count": 15,
+          "min": 0.815,
+          "median": 0.901,
+          "p95": 2.732,
+          "max": 4.668
+        },
+        "recovery": {
+          "count": 15,
+          "min": 0.811,
+          "median": 0.844,
+          "p95": 0.999,
+          "max": 1.01
+        },
+        "zzzz-nomatch": {
+          "count": 15,
+          "min": 0.672,
+          "median": 0.911,
+          "p95": 2.041,
+          "max": 4.148
+        },
+        "<empty>": {
+          "count": 15,
+          "min": 0,
+          "median": 0,
+          "p95": 0.0,
+          "max": 0
+        }
+      },
+      "overlay_unlocked": {
+        "mode": "unlocked",
+        "geometry": "880x560",
+        "memory": {
+          "samples": [
+            {
+              "rss_mb": 343.28,
+              "pss_mb": 291.04,
+              "pss_anon_mb": 176.06,
+              "heap_mb": 0.0
+            },
+            {
+              "rss_mb": 343.28,
+              "pss_mb": 291.04,
+              "pss_anon_mb": 176.06,
+              "heap_mb": 0.0
+            },
+            {
+              "rss_mb": 343.28,
+              "pss_mb": 291.04,
+              "pss_anon_mb": 176.06,
+              "heap_mb": 0.0
+            }
+          ],
+          "rss_mb": 343.28,
+          "pss_mb": 291.04,
+          "pss_anon_mb": 176.06,
+          "heap_mb": 0.0
+        },
+        "idle_cpu_pct": 0.0,
+        "markers": {
+          "ready_line": "\u001b[34m DEBUG\u001b[97m qml\u001b[0m: BENCH_READY 72"
+        }
+      },
+      "overlay_hidden": {
+        "mode": "hidden",
+        "geometry": "880x560",
+        "memory": {
+          "samples": [
+            {
+              "rss_mb": 323.54,
+              "pss_mb": 270.38,
+              "pss_anon_mb": 158.39,
+              "heap_mb": 0.0
+            },
+            {
+              "rss_mb": 323.54,
+              "pss_mb": 270.38,
+              "pss_anon_mb": 158.39,
+              "heap_mb": 0.0
+            },
+            {
+              "rss_mb": 323.54,
+              "pss_mb": 270.38,
+              "pss_anon_mb": 158.39,
+              "heap_mb": 0.0
+            }
+          ],
+          "rss_mb": 323.54,
+          "pss_mb": 270.38,
+          "pss_anon_mb": 158.39,
+          "heap_mb": 0.0
+        },
+        "idle_cpu_pct": 0.0,
+        "markers": {
+          "ready_line": "\u001b[34m DEBUG\u001b[97m qml\u001b[0m: BENCH_READY 75"
+        }
+      },
+      "app_unlocked": {
+        "mode": "unlocked",
+        "geometry": "948x1046",
+        "memory": {
+          "samples": [
+            {
+              "rss_mb": 144.64,
+              "pss_mb": 115.72,
+              "pss_anon_mb": 36.49,
+              "heap_mb": 9.23
+            },
+            {
+              "rss_mb": 144.64,
+              "pss_mb": 115.7,
+              "pss_anon_mb": 36.49,
+              "heap_mb": 9.23
+            },
+            {
+              "rss_mb": 144.64,
+              "pss_mb": 115.73,
+              "pss_anon_mb": 36.49,
+              "heap_mb": 9.23
+            }
+          ],
+          "rss_mb": 144.64,
+          "pss_mb": 115.72,
+          "pss_anon_mb": 36.49,
+          "heap_mb": 9.23
+        },
+        "idle_cpu_pct": 0.0
+      }
+    }
+  }
+}
