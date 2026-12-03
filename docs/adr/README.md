@@ -7,6 +7,7 @@ All architecture decisions for the omawarden ecosystem live in this repository. 
 - [ADR 0001–0039](.) — original decisions, preserved with their original numbering and unchanged bodies, except where an ADR's own Status block records a revision. ADR-0038 Section 2 carries two recorded revisions: the hidden-password read redaction invariant and the Card `code` / SSH `privateKey` upstream boundary.
 - [ADR 0040: Multi-Repository Ecosystem and Central Docs Hub](0040-multi-repository-ecosystem-and-central-docs-hub.md) — accepted boundary between the engine, plugin, app and home repositories.
 - [ADR 0041: Machine-Scoped Device Identifier with Cross-Platform Fallback](0041-stable-device-identifier-across-platforms.md) — accepted stable identifier resolution for Bitwarden new-device verification on non-Linux hosts.
+- [ADR 0042: Consolidate Desktop UI Investment on Omawarden App](0042-consolidate-desktop-ui-on-omawarden-app.md) — promotes **Omawarden App** to the primary desktop client and moves **Overlay** to maintenance-only mode (unarchived).
 
 ## Reading older decisions
 
