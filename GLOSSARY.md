@@ -76,6 +76,18 @@ _Avoid_: Account password, master code
 The primary symmetric cryptographic key derived from the master password using PBKDF2 or Argon2id.
 _Avoid_: Encryption key, secret key
 
+**Quick Unlock**:
+Re-opening a soft-locked **Vault** through system authentication (such as a login password or fingerprint) using a user key retained in non-dumpable locked memory, instead of re-entering the **Master Password**.
+_Avoid_: Biometric unlock, passwordless unlock, polkit login
+
+**Soft Lock**:
+A vault lock triggered by screen lock or idle timeout while **Quick Unlock** is enabled, which purges decrypted items, attachments, and previews while retaining the user key in locked memory for system-authenticated re-unlock.
+_Avoid_: Light lock, partial lock, cached lock
+
+**Hard Lock**:
+A vault lock that zeroizes the retained user key—triggered by suspend, maximum session lifetime, explicit lock or logout, daemon exit, three denied system-authentication prompts, or a profile change—requiring the **Master Password** to unlock again.
+_Avoid_: Full lock, deep lock, force lock
+
 **Cipher**:
 A single encrypted credential item stored in the vault, categorized by type.
 _Avoid_: Record, password entry, credential item
