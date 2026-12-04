@@ -12,7 +12,7 @@ Five canonical roles (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-fo
 
 ### Domain docs
 
-Single-context: one canonical `GLOSSARY.md` and `docs/adr/` at this repository root; project repositories link here rather than copying. See `docs/agents/domain.md`.
+Single-context: one canonical `GLOSSARY.md`, `docs/feature-matrix.md`, and `docs/adr/` at this repository root; project repositories link here rather than copying. See `docs/agents/domain.md`. When adding or changing user-visible features or `DAEMON_CAPABILITIES` in a project repository, keep `docs/feature-matrix.md` and its `Verified against` baseline updated.
 
 ### Git & PR Workflow
 

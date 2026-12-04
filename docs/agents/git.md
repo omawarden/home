@@ -123,6 +123,7 @@ All implementation and bugfix tasks must follow a strict branch-and-PR workflow 
      ```
      Do **not** use `git merge -s ours` as a shortcut. It does record the merge, so `main` becomes an ancestor of `develop` and the check above passes, but it takes nothing from `main`: anything that exists only there is dropped without a conflict to review, and the next release then deletes it from `main` silently. A real merge surfaces that assumption as a conflict instead of hiding it.
    - Release identity is repository-local: engine tags never appear in the plugin repository (and vice versa), and a plugin release does not wait for an engine release.
+   - **Feature Matrix synchronization**: whenever a PR in `omawarden/omawarden` or `omawarden/omawarden-app` adds or changes user-visible capabilities, platform support, or `DAEMON_CAPABILITIES`, update `docs/feature-matrix.md` (including its `Verified against` commit baseline) in `omawarden/home` — or open a `documentation` issue in `omawarden/home` referencing the PR before cutting a release. `omawarden/home`'s `gates.yml` workflow verifies `DAEMON_CAPABILITIES` coverage against `develop` on CI and on its daily schedule.
 
 7. **Initiating Next Development Cycle (`bump-dev`)**, per repository:
    - Once a release is tagged and `main` is synced back to `develop`, start the next development cycle in the repository that released:

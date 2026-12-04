@@ -12,6 +12,7 @@ Documentation and governance hub for the **Omawarden** ecosystem.
 ## Canonical docs
 
 - [GLOSSARY.md](GLOSSARY.md) — the ecosystem's domain vocabulary.
+- [docs/feature-matrix.md](docs/feature-matrix.md) — code-verified feature support across Omawarden Engine / CLI, Omawarden App, and Overlay.
 - [docs/adr/](docs/adr/) — every architecture decision, with stable numbering.
 - [docs/agents/](docs/agents/) — issue-tracker, triage-label, domain, git, security, contract and UI conventions consumed by engineering agents.
 - [docs/benchmarks/](docs/benchmarks/) — reproducible performance harnesses and comparison reports.

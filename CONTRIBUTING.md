@@ -13,6 +13,7 @@ This repository holds the conventions shared by the ecosystem. Code changes belo
 
 - Propose architecture decisions as a new numbered ADR. Never renumber or rewrite an existing ADR; use the ADR index to note when a newer decision supersedes stale details.
 - Use the vocabulary in `GLOSSARY.md` when writing specs, issue titles and ADRs. If a concept is missing, add it through the domain-modeling workflow rather than inventing a synonym.
+- Keep `docs/feature-matrix.md` aligned with `omawarden/omawarden` and `omawarden/omawarden-app` `develop` branches whenever cross-frontend features or `DAEMON_CAPABILITIES` change; `tests/test_feature_matrix.py` enforces capability coverage in CI.
 - Changes to `docs/agents/` affect every project repository because those repositories link here. Keep changes small and explicit.
 - Run the gates before opening a pull request:
 
