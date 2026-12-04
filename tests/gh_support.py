@@ -5,6 +5,7 @@ import subprocess
 SOURCE = "icyleaf/omarchy-bitwarden"
 DEST = "omawarden/omarchy-bitwarden-plugin"
 ENGINE = "omawarden/omawarden"
+APP = "omawarden/omawarden-app"
 PRE_TRANSFER_DEVELOP_SHA = "a1af37cbbaacc3f03def673fe9071c51f6bbf282"
 PUBLISH_WORKFLOW_NAMES = (
     "Release Omawarden CLI (Dev)",
