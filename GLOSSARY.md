@@ -62,6 +62,14 @@ _Avoid_: Feature checklist, server flag list, compat table
 The stable identity Omawarden presents to a Bitwarden server for the local machine, binding new-device verification challenges to the device that requested them.
 _Avoid_: Machine ID, installation ID, client UUID
 
+**Profile**:
+An isolated Bitwarden server and user identity configuration that owns its own local encrypted **Vault**, **Keyring** credentials, and server-specific settings.
+_Avoid_: Account, server config, workspace, tenant
+
+**Active Profile**:
+The single **Profile** currently selected for vault unlock, search, synchronization, and SSH Agent operations.
+_Avoid_: Current server, active account, default vault
+
 ### Vault & Cryptography
 
 **Vault**:
