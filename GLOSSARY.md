@@ -34,6 +34,10 @@ _Avoid_: Token cache, plaintext credential file, local secret cache
 A platform-specific keyring backend adapter responsible for low-level credential storage, attribute-scoped lookup, slot erasure, and availability checks.
 _Avoid_: Keyring backend, keystore wrapper, secret helper
 
+**Keychain Readiness**:
+Whether the macOS login Keychain can accept credential reads and writes in the current session (`ready`, `locked` in an interactive desktop session, `interactionNotAllowed` in a non-interactive background session, or `unsupported` on non-macOS hosts), checked passively at startup and in diagnostics.
+_Avoid_: Keystore status, keychain availability flag
+
 **Clipboard Guard**:
 The ephemeral clipboard subsystem that enforces automatic time-to-live clearing and secure revocation of copied secrets across supported display and OS clipboard providers.
 _Avoid_: Clipboard manager, clipboard watcher
