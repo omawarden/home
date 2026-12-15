@@ -8,7 +8,7 @@ Canonical, code-verified feature coverage across **Omawarden Engine** / **Omawar
 
 | Repository | Branch | Commit | Latest release tag |
 | --- | --- | --- | --- |
-| `omawarden/omawarden` | `develop` | `e20c0ca` | `omawarden-0.20.0` |
+| `omawarden/omawarden` | `develop` | `ef4c9fd` | `omawarden-0.20.0` |
 | `omawarden/omawarden-app` | `develop` | `e322982` | *(pre-release / `dev`)* |
 | `omawarden/omarchy-bitwarden-plugin` | `develop` | `d8eb3ec` | `omarchy-bitwarden-0.20.0` |
 
@@ -41,7 +41,7 @@ Canonical, code-verified feature coverage across **Omawarden Engine** / **Omawar
 | Resident daemon & shared vault session | `shared_lock_epoch` ([ADR 0028](adr/0028-daemon-wire-protocol-versioning-and-decoupled-lifecycle.md), [ADR 0037](adr/0037-daemon-capabilities-and-three-tier-protocol-evolution.md)) | ✅ | ✅ | ✅ | Single daemon session shared across CLI, App, and Overlay |
 | Keyring credential persistence & silent re-auth | Engine core ([ADR 0007](adr/0007-keyring-credential-persistence-and-silent-reauth.md), [ADR 0035](adr/0035-pluggable-keyring-provider-architecture.md)) | ✅ | ✅ | ✅ | Linux Secret Service (`libsecret`); macOS Keychain |
 | Physical memory locking (`mlock`) & zeroization | Engine core ([ADR 0009](adr/0009-physical-memory-locking-and-memory-protection.md)) | ✅ | ✅ | ✅ | Enforced inside resident daemon |
-| Quick Unlock (Polkit / system authentication) | Engine core ([ADR 0025](adr/0025-quick-unlock-with-system-authentication.md)) | ✅ | 🟡 | 🟡 | Linux: ✅ optional Polkit dependency, Settings toggle & policy registration in App; macOS: — (Polkit is Linux-only); Overlay keeps legacy toggle in maintenance-only mode |
+| Quick Unlock (Polkit / LocalAuthentication) | `macos_quick_unlock` ([ADR 0025](adr/0025-quick-unlock-with-system-authentication.md), [ADR 0043](adr/0043-macos-quick-unlock-with-local-authentication.md)) | ✅ | 🟡 | 🟡 | Linux: ✅ Polkit in Engine & App; macOS: ✅ Engine (`macos_quick_unlock`), App UI in [`omawarden-app#140`](https://github.com/omawarden/omawarden-app/pull/140); Overlay keeps legacy Linux toggle in maintenance-only mode |
 | Screen-lock / idle / sleep auto-lock sync | Engine core ([ADR 0025](adr/0025-quick-unlock-with-system-authentication.md)) | ✅ | ✅ | ✅ | Daemon monitors D-Bus / logind / idle timeout |
 | Master-password re-prompt guard | Engine core | ✅ | ✅ | ✅ | Prompts before revealing/copying protected ciphers |
 
