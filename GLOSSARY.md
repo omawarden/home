@@ -46,6 +46,10 @@ _Avoid_: Clipboard manager, clipboard watcher
 A platform-specific clipboard backend adapter responsible for low-level clipboard copy, clear, and availability checks.
 _Avoid_: Clipboard backend, clipboard wrapper, clipboard helper
 
+**System Auth Provider**:
+A platform-specific system authentication adapter (such as Polkit on Linux or LocalAuthentication on macOS) used by **Omawarden Engine** to verify user presence for **Quick Unlock**.
+_Avoid_: Polkit backend, biometric provider, auth helper, keychain unlock
+
 **Daemon Protocol**:
 The framed JSON wire interface exposed over the local Unix domain socket by Omawarden, evolved across three layers: a monotonically increasing integer (`protocol_version`) for breaking wire-framing or transport changes, a per-release-cycle `schema_version` baseline for coarse-grained IPC contract changes, and **Daemon Capabilities** (`ping.capabilities`) for fine-grained additive feature negotiation.
 _Avoid_: Socket API, daemon version, API version

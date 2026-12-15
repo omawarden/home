@@ -8,6 +8,7 @@ All architecture decisions for the omawarden ecosystem live in this repository. 
 - [ADR 0040: Multi-Repository Ecosystem and Central Docs Hub](0040-multi-repository-ecosystem-and-central-docs-hub.md) — accepted boundary between the engine, plugin, app and home repositories.
 - [ADR 0041: Machine-Scoped Device Identifier with Cross-Platform Fallback](0041-stable-device-identifier-across-platforms.md) — accepted stable identifier resolution for Bitwarden new-device verification on non-Linux hosts.
 - [ADR 0042: Consolidate Desktop UI Investment on Omawarden App](0042-consolidate-desktop-ui-on-omawarden-app.md) — promotes **Omawarden App** to the primary desktop client and moves **Overlay** to maintenance-only mode (unarchived).
+- [ADR 0043: macOS Quick Unlock via Daemon-Side LocalAuthentication and System Auth Provider](0043-macos-quick-unlock-with-local-authentication.md) — extends **Quick Unlock** to macOS via a pluggable **System Auth Provider** (`LocalAuthentication`) inside the daemon without Keychain writes or paid entitlements.
 
 ## Reading older decisions
 
