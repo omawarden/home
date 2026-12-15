@@ -46,6 +46,14 @@ _Avoid_: Clipboard manager, clipboard watcher
 A platform-specific clipboard backend adapter responsible for low-level clipboard copy, clear, and availability checks.
 _Avoid_: Clipboard backend, clipboard wrapper, clipboard helper
 
+**Auto-Type**:
+The **Omawarden Engine** capability that enters credentials from an unlocked **Login** into the currently focused desktop window without exposing plaintext secrets to frontends or process arguments.
+_Avoid_: Autotype, keystroke injection, autofill
+
+**Typing Provider**:
+A platform-specific keystroke adapter responsible for low-level text entry, control-key dispatch, and availability checks for **Auto-Type**.
+_Avoid_: Typing backend, wtype wrapper, input helper
+
 **System Auth Provider**:
 A platform-specific system authentication adapter (such as Polkit on Linux or LocalAuthentication on macOS) used by **Omawarden Engine** to verify user presence for **Quick Unlock**.
 _Avoid_: Polkit backend, biometric provider, auth helper, keychain unlock

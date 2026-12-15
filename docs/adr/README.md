@@ -9,6 +9,7 @@ All architecture decisions for the omawarden ecosystem live in this repository. 
 - [ADR 0041: Machine-Scoped Device Identifier with Cross-Platform Fallback](0041-stable-device-identifier-across-platforms.md) — accepted stable identifier resolution for Bitwarden new-device verification on non-Linux hosts.
 - [ADR 0042: Consolidate Desktop UI Investment on Omawarden App](0042-consolidate-desktop-ui-on-omawarden-app.md) — promotes **Omawarden App** to the primary desktop client and moves **Overlay** to maintenance-only mode (unarchived).
 - [ADR 0043: macOS Quick Unlock via Daemon-Side LocalAuthentication and System Auth Provider](0043-macos-quick-unlock-with-local-authentication.md) — extends **Quick Unlock** to macOS via a pluggable **System Auth Provider** (`LocalAuthentication`) inside the daemon without Keychain writes or paid entitlements.
+- [ADR 0044: Pluggable Typing Provider and Auto-Type Architecture](0044-pluggable-typing-provider-and-auto-type.md) — introduces **Auto-Type** in **Omawarden Engine** and **Omawarden CLI** via a pluggable **Typing Provider** (v1 Wayland `wtype`, built-in sequence only, fail-closed `reprompt`, Dual-Mode CLI contract).
 
 ## Reading older decisions
 
