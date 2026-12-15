@@ -9,7 +9,7 @@ Canonical, code-verified feature coverage across **Omawarden Engine** / **Omawar
 | Repository | Branch | Commit | Latest release tag |
 | --- | --- | --- | --- |
 | `omawarden/omawarden` | `develop` | `ef4c9fd` | `omawarden-0.20.0` |
-| `omawarden/omawarden-app` | `develop` | `e322982` | *(pre-release / `dev`)* |
+| `omawarden/omawarden-app` | `develop` | `21c7f5a` | *(pre-release / `dev`)* |
 | `omawarden/omarchy-bitwarden-plugin` | `develop` | `d8eb3ec` | `omarchy-bitwarden-0.20.0` |
 
 *To refresh this matrix incrementally, inspect `git log <commit>..origin/develop` in each repository above, update the affected rows and commit SHAs, and run `python3 -m unittest discover -s tests -v`.*
@@ -41,7 +41,7 @@ Canonical, code-verified feature coverage across **Omawarden Engine** / **Omawar
 | Resident daemon & shared vault session | `shared_lock_epoch` ([ADR 0028](adr/0028-daemon-wire-protocol-versioning-and-decoupled-lifecycle.md), [ADR 0037](adr/0037-daemon-capabilities-and-three-tier-protocol-evolution.md)) | ✅ | ✅ | ✅ | Single daemon session shared across CLI, App, and Overlay |
 | Keyring credential persistence & silent re-auth | Engine core ([ADR 0007](adr/0007-keyring-credential-persistence-and-silent-reauth.md), [ADR 0035](adr/0035-pluggable-keyring-provider-architecture.md)) | ✅ | ✅ | ✅ | Linux Secret Service (`libsecret`); macOS Keychain |
 | Physical memory locking (`mlock`) & zeroization | Engine core ([ADR 0009](adr/0009-physical-memory-locking-and-memory-protection.md)) | ✅ | ✅ | ✅ | Enforced inside resident daemon |
-| Quick Unlock (Polkit / LocalAuthentication) | `macos_quick_unlock` ([ADR 0025](adr/0025-quick-unlock-with-system-authentication.md), [ADR 0043](adr/0043-macos-quick-unlock-with-local-authentication.md)) | ✅ | 🟡 | 🟡 | Linux: ✅ Polkit in Engine & App; macOS: ✅ Engine (`macos_quick_unlock`), App UI in [`omawarden-app#140`](https://github.com/omawarden/omawarden-app/pull/140); Overlay keeps legacy Linux toggle in maintenance-only mode |
+| Quick Unlock (Polkit / LocalAuthentication) | `macos_quick_unlock` ([ADR 0025](adr/0025-quick-unlock-with-system-authentication.md), [ADR 0043](adr/0043-macos-quick-unlock-with-local-authentication.md)) | ✅ | ✅ | 🟡 | Linux: ✅ Polkit in Engine & App; macOS: ✅ LocalAuthentication (`macos_quick_unlock`) in Engine & App; Overlay keeps legacy Linux toggle in maintenance-only mode |
 | Screen-lock / idle / sleep auto-lock sync | Engine core ([ADR 0025](adr/0025-quick-unlock-with-system-authentication.md)) | ✅ | ✅ | ✅ | Daemon monitors D-Bus / logind / idle timeout |
 | Master-password re-prompt guard | Engine core | ✅ | ✅ | ✅ | Prompts before revealing/copying protected ciphers |
 
