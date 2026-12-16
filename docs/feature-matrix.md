@@ -8,7 +8,7 @@ Canonical, code-verified feature coverage across **Omawarden Engine** / **Omawar
 
 | Repository | Branch | Commit | Latest release tag |
 | --- | --- | --- | --- |
-| `omawarden/omawarden` | `develop` | `ef4c9fd` | `omawarden-0.20.0` |
+| `omawarden/omawarden` | `develop` | `4937371` | `omawarden-0.20.0` |
 | `omawarden/omawarden-app` | `develop` | `21c7f5a` | *(pre-release / `dev`)* |
 | `omawarden/omarchy-bitwarden-plugin` | `develop` | `d8eb3ec` | `omarchy-bitwarden-0.20.0` |
 
@@ -56,6 +56,7 @@ Canonical, code-verified feature coverage across **Omawarden Engine** / **Omawar
 | Password history viewer | Engine core | ✅ | ✅ | ✅ | View and copy historical passwords |
 | Website favicons with privacy isolation | Engine core ([ADR 0014](adr/0014-self-hosted-icon-service-endpoint-and-privacy-isolation.md)) | — | ✅ | ✅ | Opt-in; respects self-hosted icon endpoint policy |
 | Sensitive clipboard copy & auto-clear guard | Engine core ([ADR 0030](adr/0030-pluggable-clipboard-provider-architecture.md)) | ✅ | ✅ | ✅ | Best-effort `sensitive` hint + timed clear |
+| Auto-Type (focused window credential typing) | Engine core ([ADR 0044](adr/0044-pluggable-typing-provider-and-auto-type.md)) | 🟡 | ❌ | ❌ | Linux Wayland: ✅ via `wtype` (`omawarden type <id>`, built-in Login sequence, fail-closed on `reprompt` / `hidePasswords` / lock change); X11 & macOS providers pending |
 
 ## Cipher Authoring & Mutation
 
