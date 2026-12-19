@@ -2,7 +2,7 @@
 
 > **Target Repositories**: `omawarden/omawarden` (engine prerequisites & `System Auth Provider`), `omawarden/omawarden-app` (UI, Settings & Diagnose)
 > **Governing ADRs**: [ADR 0025](../adr/0025-quick-unlock-with-system-authentication.md), [ADR 0037](../adr/0037-daemon-capabilities-and-three-tier-protocol-evolution.md), [ADR 0043](../adr/0043-macos-quick-unlock-with-local-authentication.md)
-> **Status**: Proposed
+> **Status**: Implemented
 > **Primary Goal**: Bring **Quick Unlock** to macOS using daemon-side `LocalAuthentication` (Touch ID / Apple Watch prioritized with native macOS login password fallback), full macOS **Soft Lock** / **Hard Lock** lifecycle parity, and clean **Omawarden App** integration—without requiring paid Apple Developer certificates, `DataProtectionKeychain`, or Keychain placeholder writes.
 
 ---
