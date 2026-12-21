@@ -201,9 +201,10 @@ These rules were distilled from real-world vulnerabilities and architectural pit
   - **No Keep-Alive Leakage**: Background polling (`ping`, `status` without explicit `touch: true`) MUST NOT touch daemon activity; only genuine user actions (`search`, `list`, `sync`, `copy`, `totp`) refresh the idle timer.
   - **Absolute Maximum Lifetime Watchdog**: Enforce a hard ceiling (`max_session_lifetime`, default 12 hours) from `unlocked_at`. The daemon locks the vault when this limit elapses, regardless of continuous user activity.
   - **Zero-Environ & Zero-Argv Compliance**: No session tokens, credentials, or 2FA codes are ever exported to `std::env` or passed via CLI flags.
+  - **Zero Raw Key Export over IPC**: Raw symmetric cryptographic keys (`user_key`, organization keys, per-item cipher keys, and attachment keys) MUST remain inside the resident daemon process and MUST NEVER be serialized or returned over local IPC. Operations requiring key material (such as `attachment_download`, `attachment_upload`, and `attachment_delete`) execute inside the daemon.
 - 🧪 **Mandatory Verification**:
   Unit tests must assert that:
-  1. Privileged actions (`list`, `search`, `get_item`, `get_ssh_key`, `get_attachment_key`, `sync`, `totp`) fail when the vault is locked.
+  1. Privileged actions (`list`, `search`, `get_item`, `get_ssh_key`, `attachment_download`, `attachment_upload`, `attachment_delete`, `sync`, `totp`) fail when the vault is locked, and legacy `get_attachment_key` is rejected even when unlocked.
   2. Background `ping` and `status` requests do not touch activity.
   3. `check_auto_lock()` triggers when `max_session_lifetime` is exceeded even if `last_activity` is recent.
 

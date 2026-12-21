@@ -57,3 +57,11 @@ Supersedes Context items 3 (`xdg-open` fallback) and 7 (`notify-send -A`), as we
 - **Omawarden**'s `attachment` module is strictly a platform-agnostic decryption and file-materialization engine. It writes decrypted **Attachment** bytes to disk and returns the resulting `path` in `AttachmentResponse`.
 - `--open`, `open_file`, `notify`, and `send_notification_with_actions` are removed from the CLI and Rust library API (`AttachmentResponse.action` emits only `"preview"` or `"download"`).
 - Host file opening (`xdg-open`, `open`, etc.) and user-facing download notifications are the responsibility of callers (CLI users, **Overlay**, or `omawarden-app`).
+
+## Amendment (2026-12-21)
+
+Supersedes Decision section 2's `get_attachment_key` IPC key resolution, per `omawarden/omawarden#51`:
+
+- **Daemon-Side Download & Decryption (`attachment_download`)**: Attachment download, authenticated `EncArrayBuffer` decryption, and atomic `0600` file publication run strictly inside the resident **Omawarden Engine** daemon via the `attachment_download` IPC action (advertised as **Daemon Capability** `"attachment_download"` under [ADR 0037](0037-daemon-capabilities-and-three-tier-protocol-evolution.md)).
+- **Removal of `get_attachment_key`**: The `get_attachment_key` IPC action is removed so no raw attachment, cipher, organization, or user symmetric key ever crosses the local Unix domain socket—including for legacy Bitwarden attachments that omit `attachment.key` and decrypt under the item, organization, or user key.
+- **Fail-Closed Key Resolution**: Internal `resolve_attachment_key` fails closed (`None`) when the target `attachment_id` is absent, the cipher is soft-deleted, an organization or per-item key cannot be resolved/decrypted, or a present `attachment.key` is empty, malformed, or undecryptable. Only attachments whose `key` field is absent or `null` resolve to the validated `cipher_key`.

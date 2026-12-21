@@ -8,8 +8,8 @@ Canonical, code-verified feature coverage across **Omawarden Engine** / **Omawar
 
 | Repository | Branch | Commit | Latest release tag |
 | --- | --- | --- | --- |
-| `omawarden/omawarden` | `develop` | `4937371` | `omawarden-0.20.0` |
-| `omawarden/omawarden-app` | `develop` | `21c7f5a` | *(pre-release / `dev`)* |
+| `omawarden/omawarden` | `develop` | `6ce5518` | `omawarden-0.20.0` |
+| `omawarden/omawarden-app` | `develop` | `5ca36b3` | *(pre-release / `dev`)* |
 | `omawarden/omarchy-bitwarden-plugin` | `develop` | `d8eb3ec` | `omarchy-bitwarden-0.20.0` |
 
 *To refresh this matrix incrementally, inspect `git log <commit>..origin/develop` in each repository above, update the affected rows and commit SHAs, and run `python3 -m unittest discover -s tests -v`.*
@@ -81,7 +81,7 @@ Canonical, code-verified feature coverage across **Omawarden Engine** / **Omawar
 
 | Feature | Engine / Capability | CLI | Omawarden App | Overlay (maintenance-only) | Notes |
 | --- | --- | --- | --- | --- | --- |
-| Attachment download & local preview | Engine core ([ADR 0002](adr/0002-vault-item-attachments-lifecycle.md)) | ✅ | ✅ | ✅ | Native save dialog in App |
+| Attachment download & local preview | `attachment_download` ([ADR 0002](adr/0002-vault-item-attachments-lifecycle.md), [ADR 0037](adr/0037-daemon-capabilities-and-three-tier-protocol-evolution.md)) | ✅ | ✅ | ✅ | Daemon-side decryption (no raw key over IPC); native save dialog in App |
 | Attachment V2 upload | `attachment_upload` ([ADR 0037](adr/0037-daemon-capabilities-and-three-tier-protocol-evolution.md)) | ✅ | ✅ | ✅ | Native file picker in App |
 | Attachment V2 deletion | `attachment_delete` ([ADR 0037](adr/0037-daemon-capabilities-and-three-tier-protocol-evolution.md)) | ✅ | ✅ | ✅ | Explicit confirmation modal |
 
