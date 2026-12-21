@@ -8,7 +8,7 @@ Canonical, code-verified feature coverage across **Omawarden Engine** / **Omawar
 
 | Repository | Branch | Commit | Latest release tag |
 | --- | --- | --- | --- |
-| `omawarden/omawarden` | `develop` | `6ce5518` | `omawarden-0.20.0` |
+| `omawarden/omawarden` | `develop` | `61f00bc` | `omawarden-0.21.0` |
 | `omawarden/omawarden-app` | `develop` | `5ca36b3` | *(pre-release / `dev`)* |
 | `omawarden/omarchy-bitwarden-plugin` | `develop` | `d8eb3ec` | `omarchy-bitwarden-0.20.0` |
 
