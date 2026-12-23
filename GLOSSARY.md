@@ -74,6 +74,10 @@ _Avoid_: Feature probing, version sniffing, server polling
 The declarative specification in Omawarden mapping upstream Bitwarden and Vaultwarden feature flags (`featureStates`) and API versions to local engine capabilities, feature gates, and deprecation statuses.
 _Avoid_: Feature checklist, server flag list, compat table
 
+**Push Sync**:
+The unlock-scoped **Omawarden Engine** mechanism that receives near-real-time vault change and session-invalidation notifications from an upstream Bitwarden or self-hosted server and refreshes the local **Vault**, falling back gracefully when live server push is unavailable.
+_Avoid_: Live sync, WebSocket sync, background polling
+
 **Device Identifier**:
 The stable identity Omawarden presents to a Bitwarden server for the local machine, binding new-device verification challenges to the device that requested them.
 _Avoid_: Machine ID, installation ID, client UUID
@@ -167,6 +171,10 @@ _Avoid_: Category, directory
 **Trash**:
 The holding state for soft-deleted ciphers awaiting restoration to the active vault or permanent destruction.
 _Avoid_: Recycle bin, trash folder, deleted items
+
+**Send**:
+An ephemeral, end-to-end encrypted text or file share created outside the **Vault** and distributed via a self-contained link with configurable expiration, deletion time, access limit, and optional access password.
+_Avoid_: Share link, pastebin, temporary item
 
 **Password Generator**:
 The cryptographic engine within Omawarden that generates random passwords and passphrases using OS entropy.
