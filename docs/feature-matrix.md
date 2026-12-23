@@ -8,7 +8,7 @@ Canonical, code-verified feature coverage across **Omawarden Engine** / **Omawar
 
 | Repository | Branch | Commit | Latest release tag |
 | --- | --- | --- | --- |
-| `omawarden/omawarden` | `develop` | `8bb3093` | `omawarden-0.21.0` |
+| `omawarden/omawarden` | `develop` | `c693f3a` | `omawarden-0.21.0` |
 | `omawarden/omawarden-app` | `develop` | `0c756c7` | `v0.7.0` |
 | `omawarden/omarchy-bitwarden-plugin` | `develop` | `d8eb3ec` | `omarchy-bitwarden-0.20.0` |
 
@@ -99,6 +99,13 @@ Canonical, code-verified feature coverage across **Omawarden Engine** / **Omawar
 | --- | --- | --- | --- | --- | --- |
 | Personal vault export (`encrypted_json`, `account_encrypted_json`, `json`, `csv`) | `vault_export_import` ([ADR 0037](adr/0037-daemon-capabilities-and-three-tier-protocol-evolution.md)) | ✅ | ✅ | ❌ | Plaintext export confirmation + timestamped default filename |
 | Personal vault import with mandatory dry-run preview | `vault_export_import` ([ADR 0037](adr/0037-daemon-capabilities-and-three-tier-protocol-evolution.md)) | ✅ | ✅ | ❌ | Auto-detects format; reports skipped/unsupported items before writing |
+
+## Bitwarden Send
+
+| Feature | Engine / Capability | CLI | Omawarden App | Overlay (maintenance-only) | Notes |
+| --- | --- | --- | --- | --- | --- |
+| Text **Send** (`list`, `get`, `create`, `edit`, `remove-password`, `delete`) | `send_text` ([ADR 0045](adr/0045-bitwarden-send-encryption-and-cli-contract.md)) | ✅ | ❌ | ❌ | HKDF-SHA256 E2EE, Rule 11 Zero-Argv, TTY share-URL redaction, session-scoped Clipboard Guard |
+| File **Send** (`file/v2` Direct & Azure upload with rollback) | `send_file` ([ADR 0045](adr/0045-bitwarden-send-encryption-and-cli-contract.md)) | ✅ | ❌ | ❌ | Reuses Attachment V2 Direct & Azure chunked/SAS-renew upload pipeline; 100 MiB cap + TOCTOU guard |
 
 ## Vault-Backed SSH Agent
 
