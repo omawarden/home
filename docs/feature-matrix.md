@@ -8,7 +8,7 @@ Canonical, code-verified feature coverage across **Omawarden Engine** / **Omawar
 
 | Repository | Branch | Commit | Latest release tag |
 | --- | --- | --- | --- |
-| `omawarden/omawarden` | `develop` | `c693f3a` | `omawarden-0.21.0` |
+| `omawarden/omawarden` | `develop` | `ef023b6` | `omawarden-0.21.0` |
 | `omawarden/omawarden-app` | `develop` | `0c756c7` | `v0.7.0` |
 | `omawarden/omarchy-bitwarden-plugin` | `develop` | `d8eb3ec` | `omarchy-bitwarden-0.20.0` |
 
@@ -68,6 +68,7 @@ Canonical, code-verified feature coverage across **Omawarden Engine** / **Omawar
 | Custom fields & multi-URI authoring | `cipher_mutation_v3` ([ADR 0032](adr/0032-cipher-custom-fields-and-multi-uri-mutation.md)) | ✅ | ✅ | ✅ | Text, hidden, boolean, and linked custom fields |
 | Login TOTP seed & per-URI match-rule editing | `login_totp_uri_match` ([ADR 0037](adr/0037-daemon-capabilities-and-three-tier-protocol-evolution.md)) | ✅ | ✅ | ✅ | Preserves unset match rules; supports all Bitwarden match types |
 | Favorite toggle | Engine core | ✅ | ✅ | ✅ | Supported across all 5 cipher types |
+| Stale-revision conflict detection & write reconciliation | `cipher_update_expected_revision` | ❌ | ❌ | ❌ | Optional `expected_revision` precondition on `cipher_update`, per-cipher write lock, and sync-gated recovery on unconfirmed receipts (`omawarden/omawarden#59`; App tracking: `omawarden/omawarden-app#155`) |
 
 ## Folders & Trash
 
