@@ -9,7 +9,7 @@ Canonical, code-verified feature coverage across **Omawarden Engine** / **Omawar
 | Repository | Branch | Commit | Latest release tag |
 | --- | --- | --- | --- |
 | `omawarden/omawarden` | `develop` | `ef023b6` | `omawarden-0.21.0` |
-| `omawarden/omawarden-app` | `develop` | `0c756c7` | `v0.7.0` |
+| `omawarden/omawarden-app` | `develop` | `4d2f11c` | `v0.7.0` |
 | `omawarden/omarchy-bitwarden-plugin` | `develop` | `d8eb3ec` | `omarchy-bitwarden-0.20.0` |
 
 *To refresh this matrix incrementally, inspect `git log <commit>..origin/develop` in each repository above, update the affected rows and commit SHAs, and run `python3 -m unittest discover -s tests -v`.*
